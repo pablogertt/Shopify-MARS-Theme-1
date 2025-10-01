@@ -1,0 +1,59 @@
+{% unless template contains 'index' %}
+<footer class="hidden z-20">
+
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden relative">
+
+    <!-- Footer -->
+    <div class="text-center text-gray-500 text-xs">
+      <p class="mb-1">Saludable Siempre 2025 © Todos los derechos reservados.</p>
+      <p class="text-xs">
+        {{ section.settings.business_name }}<br>
+        {{ section.settings.business_ruc }}
+      </p>
+    </div>
+
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden -mt-20 md:block">
+
+    <!-- Footer -->
+    <div class="text-center text-gray-500 text-base mt-36">
+      <p class="mb-2">Saludable Siempre 2025 © Todos los derechos reservados.</p>
+      <p class="">
+        {{ section.settings.business_name }}<br>
+        {{ section.settings.business_ruc }}
+      </p>
+    </div>
+
+  </div>
+
+</footer>
+{% endunless %}
+
+{% schema %}
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "text",
+        "id": "copyright_text",
+        "label": "Copyright Text",
+        "default": "Saludable Siempre 2025 © Todos los derechos reservados."
+      },
+      {
+        "type": "text",
+        "id": "business_name",
+        "label": "Business Name",
+        "default": "CORPORACION MEL & NETO E.I.R.L."
+      },
+      {
+        "type": "text",
+        "id": "business_ruc",
+        "label": "Business RUC",
+        "default": "RUC: 20612802573"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,732 @@
+{% comment %}
+  Energy How to Use section - Testimonial with audio
+{% endcomment %}
+
+<section id="energy-how-to-use" class="energy-how-to-use relative bg-black text-white overflow-hidden md:mt-[9.83rem]">
+
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden">
+      <!-- Background image -->
+    <img
+      src="{{ section.settings.mobile_background | default: 'fondo-9x16-energia-a-tope-como-usar.png' | asset_url }}"
+      alt="Gym background"
+      class="mt-[12.77rem] absolute inset-0 w-full h-full object-cover opacity-90">
+    <!-- Bottom edge fade -->
+    <div class="absolute mt-[10rem] inset-0 bg-gradient-to-t from-black from-1% to-transparent to-5% z-10"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col px-4 py-8">
+
+      <!-- Title -->
+      <div class="text-center mb-6">
+        <h2 class="text-3xl tracking-tighter leading-[0.9] font-black">
+          <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+          <span class="text-white">{{ section.settings.title_line2 }}</span><br>
+          <span class="text-3xl text-red-600">{{ section.settings.title_line3 }}</span>
+        </h2>
+        <p class="text-xs italic opacity-90 px-6">
+          {{ section.settings.subtitle_line1 }}<br>
+          {{ section.settings.subtitle_line2 }}
+        </p>
+      </div>
+
+      <!-- Testimonial with audio -->
+      <div class="flex items-start gap-4 mb-6">
+        <!-- Circular image -->
+        <div class="flex-shrink-0">
+          <img
+            src="{{ section.settings.testimonial_image | default: 'hombre.png' | asset_url }}"
+            alt="{{ section.settings.testimonial_author }}"
+            class="w-24 h-24 rounded-full border-4 border-red-600 object-cover">
+        </div>
+
+        <!-- Audio testimonial -->
+        <div class="flex-1">
+          <!-- Audio player styled as progress bar -->
+          <div class="bg-gray-300 rounded-full h-7 flex items-center px-3 mb-2">
+            <button id="playBtn-mobile" class="text-red-600 mr-3">
+              <!-- Play/Pause icon -->
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="currentColor">
+                <rect
+                  class="pause-icon hidden"
+                  x="5"
+                  y="4"
+                  width="3"
+                  height="12"
+                  rx="1" />
+                <rect
+                  class="pause-icon hidden"
+                  x="12"
+                  y="4"
+                  width="3"
+                  height="12"
+                  rx="1" />
+                <path class="play-icon" d="M6 4l10 6-10 6z" />
+              </svg>
+            </button>
+
+            <div class="flex-1 h-2 bg-gray-400 rounded-full relative cursor-pointer">
+              <div
+                id="progressBar-mobile"
+                class="absolute h-full bg-red-600 rounded-full"
+                style="width: 0%"></div>
+              <!-- Circular scrubber -->
+              <div
+                id="scrubber-mobile"
+                class="absolute w-5 h-5 bg-white border-2 border-red-600 rounded-full -top-1.5"
+                style="left: 0%"></div>
+            </div>
+
+            <!-- Time display -->
+            <span id="timeDisplay-mobile" class="ml-3 text-xs text-gray-700 font-medium whitespace-nowrap">{{ section.settings.time_display_initial }}</span>
+          </div>
+
+          <!-- Hidden audio element -->
+          <audio id="testimonialAudio-mobile" src="{{ section.settings.testimonial_audio | default: 'audio-cesar-roque.mp3' | asset_url }}"></audio>
+
+          <!-- Quote text -->
+          <p class="text-[10px] font-bold text-center text-white">
+            "{{ section.settings.testimonial_quote }}"
+          </p>
+          <p class="text-[8px] font-medium italic text-center text-red-600 mt-1">{{ section.settings.testimonial_author }}</p>
+        </div>
+      </div>
+
+      <!-- Video section -->
+     <div class="border-4 w-[13.5rem]  h-[24rem] mx-auto border-red-600 rounded-sm overflow-hidden relative">
+          <video preload="metadata" id="productVideo-mobile" class="h-full w-full object-fill"
+            poster="{{ section.settings.video_thumbnail_mobile }}"
+  playsinline>
+            <source src="{{ section.settings.video_url}}" type="video/mp4">
+          </video>
+
+
+          <!-- Play icon overlay -->
+          <div id="playVideoBtn-mobile" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="relative">
+              <!-- Ripple triangle -->
+              <div class="absolute inset-0 flex items-center justify-center animate-ripple">
+                <div class="w-0 h-0 border-l-[20px] border-l-red-600 border-y-[15px] border-y-transparent ml-1"></div>
+              </div>
+              <!-- Main triangle -->
+              <div class="w-0 h-0 border-l-[20px] border-l-red-600 border-y-[15px] animate-pulse border-y-transparent ml-1"></div>
+            </div>
+          </div>
+
+
+        </div>
+
+        <p class="text-[13px] font-medium text-center mt-1 italic">{{ section.settings.video_label }}</p>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="mt-6">
+        <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center mx-auto
+            bg-red-600 pulse-subtle-red  w-[14.74rem] max-w-sm h-16 text-center
+            rounded-2xl">
+          <img
+            src="{{ section.settings.cta_icon | default: 'kettlebell1.svg' | asset_url }}"
+            alt="Potencia"
+            class="-mr-4 w-full h-full filter brightness-0 invert">
+          <div>
+            <p class="text-white font-black text-lg">{{ section.settings.cta_main_text }}</p>
+            <p class="text-xs text-white whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+          </div>
+          <img
+            src="{{ section.settings.cta_icon | default: 'kettlebell1.svg' | asset_url }}"
+            alt="Potencia"
+            class="-ml-4 w-full h-full filter brightness-0 invert">
+        </a>
+        <p class="text-xs font-thin text-center text-white/80 mt-3">
+          {{ section.settings.footer_line1 }}<br>
+          {{ section.settings.footer_line2 }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block hola relative">
+      <!-- Background image -->
+    <img
+      src="{{  section.settings.desktop_background | default: section.settings.desktop_background | default: section.settings.desktop_background | default: 'fondo-16x9-energia-a-tope-como-usar.jpg' | asset_url }}"
+      alt="Gym background"
+      class="absolute inset-0 w-full h-full object-cover opacit1y-80">
+    <!-- Top edge fade -->
+    <div class="absolute inset-0 h-[1000px] bg-gradient-to-b from-black from-1% to-transparent to-10% z-20"></div>
+    <!-- Bottom edge fade -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black from-5% to-transparent to-15% z-20"></div>
+
+    <!-- Content Container -->
+    <div class="relative z-30 max-w-7xl mx-auto px-8 py-20 flex items-center gap-12">
+
+      <!-- Left Column - Video -->
+      <div class="flex-1 flex flex-col items-center">
+        <div class="border-4 border-red-600 rounded-sm overflow-hidden relative w-[16rem]">
+          <video
+            preload="metadata"
+            id="productVideo-desktop"
+            class="h-[30rem] w-full object-cover cursor-pointer"
+            poster="{{ section.settings.video_thumbnail_desktop }}"
+            playsinline>
+            <source src="{{ section.settings.video_url }}" type="video/mp4">
+          </video>
+
+          <!-- Play icon overlay -->
+          <div id="playVideoBtn-desktop" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="relative">
+              <!-- Ripple triangle -->
+              <div class="absolute inset-0 flex items-center justify-center animate-ripple">
+                <div class="w-0 h-0 border-l-[20px] border-l-red-600 border-y-[15px] border-y-transparent ml-1"></div>
+              </div>
+              <!-- Main triangle -->
+              <div class="w-0 h-0 border-l-[20px] border-l-red-600 border-y-[15px] animate-pulse border-y-transparent ml-1"></div>
+            </div>
+          </div>
+
+        </div>
+        <p class="text-lg font-medium text-center mt-4 italic">{{ section.settings.video_label }}</p>
+      </div>
+
+      <!-- Middle Column - Testimonial -->
+      <div class="flex-1 flex flex-col items-center">
+        <!-- Circular image -->
+        <div class="mb-6">
+          <img
+            src="{{ section.settings.testimonial_image | default: 'hombre.png' | asset_url }}"
+            alt="{{ section.settings.testimonial_author }}"
+            class="w-40 h-40 rounded-full border-4 border-red-600 object-cover">
+        </div>
+
+        <p class="text-sm font-medium italic text-center text-red-600 mb-4">{{ section.settings.testimonial_author }}</p>
+
+        <!-- Audio player styled as progress bar -->
+        <div class="bg-gray-300 rounded-full h-10 flex items-center px-4 mb-6 w-full max-w-md">
+          <button id="playBtn-desktop" class="text-red-600 mr-4">
+            <!-- Play/Pause icon -->
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="w-6 h-6">
+              <rect
+                class="pause-icon hidden"
+                x="5"
+                y="4"
+                width="3"
+                height="12"
+                rx="1" />
+              <rect
+                class="pause-icon hidden"
+                x="12"
+                y="4"
+                width="3"
+                height="12"
+                rx="1" />
+              <path class="play-icon" d="M6 4l10 6-10 6z" />
+            </svg>
+          </button>
+
+          <div class="flex-1 h-3 bg-gray-400 rounded-full relative cursor-pointer">
+            <div
+              id="progressBar-desktop"
+              class="absolute h-full bg-red-600 rounded-full"
+              style="width: 0%"></div>
+            <!-- Circular scrubber -->
+            <div
+              id="scrubber-desktop"
+              class="absolute w-6 h-6 bg-white border-2 border-red-600 rounded-full -top-1.5"
+              style="left: 0%"></div>
+          </div>
+
+          <!-- Time display -->
+          <span id="timeDisplay-desktop" class="ml-3 text-sm text-gray-700 font-medium whitespace-nowrap">{{ section.settings.time_display_initial }}</span>
+        </div>
+
+        <!-- Hidden audio element -->
+        <audio id="testimonialAudio-desktop" src="{{ section.settings.testimonial_audio | default: 'audio-cesar-roque.mp3' | asset_url }}"></audio>
+
+        <!-- Quote text -->
+        <p class="text-base font-bold text-center text-white max-w-sm">
+          "{{ section.settings.testimonial_quote }}"
+        </p>
+      </div>
+
+      <!-- Right Column - Title & CTA -->
+      <div class="flex-1 flex flex-col items-center justify-center">
+        <!-- Title -->
+        <div class="text-center mb-8">
+          <h2 class="leading-[0.95] text-7xl font-condensed">
+            <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+            <span class="text-white">{{ section.settings.title_line2 }}</span><br>
+            <span class="text-red-600">{{ section.settings.title_line3 }}</span>
+          </h2>
+          <p class="italic opacity-90 mt-3 -mx-4 text-xl">
+            {{ section.settings.subtitle_line1 }}<br>
+            {{ section.settings.subtitle_line2 }}
+          </p>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="flex flex-col justify-center items-center">
+
+          <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center -space-x-4 mt-4
+                  bg-red-600 hover:bg-red-700 pulse-subtle-red transition-colors
+                  w-[22.11rem] h-[4.91rem] 
+                  rounded-2xl text-center">
+            <img
+              src="{{ section.settings.cta_icon | default: 'energyboost8.svg' | asset_url }}"
+              alt="Potencia"
+              class="w-24 h-24 filter brightness-0 invert">
+
+            <div>
+              <p class="text-white font-black text-xl">{{ section.settings.cta_main_text }}</p>
+              <p class="text-sm text-white font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+            </div>
+
+            <img
+              src="{{ section.settings.cta_icon | default: 'energyboost8.svg' | asset_url }}"
+              alt="Potencia"
+              class="w-24 h-24 filter brightness-0 invert">
+          </a>
+          <p class="text-sm font-extralight text-white/80 mt-2">
+            {{ section.settings.footer_line1 }}<br>
+            {{ section.settings.footer_line2 }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Mobile Audio player functionality
+  const audioMobile = document.getElementById('testimonialAudio-mobile');
+  const playBtnMobile = document.getElementById('playBtn-mobile');
+  const progressBarMobile = document.getElementById('progressBar-mobile');
+  const scrubberMobile = document.getElementById('scrubber-mobile');
+  const timeDisplayMobile = document.getElementById('timeDisplay-mobile');
+  
+  if (audioMobile && playBtnMobile) {
+    const playIconMobile = playBtnMobile.querySelector('.play-icon');
+    const pauseIconsMobile = playBtnMobile.querySelectorAll('.pause-icon');
+
+    // Format time helper function
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Update time display when metadata loads
+    audioMobile.addEventListener('loadedmetadata', function() {
+      timeDisplayMobile.textContent = formatTime(audioMobile.currentTime);
+    });
+
+    playBtnMobile.addEventListener('click', function() {
+      if (audioMobile.paused) {
+        audioMobile.play();
+        playIconMobile.classList.add('hidden');
+        pauseIconsMobile.forEach(icon => icon.classList.remove('hidden'));
+      } else {
+        audioMobile.pause();
+        playIconMobile.classList.remove('hidden');
+        pauseIconsMobile.forEach(icon => icon.classList.add('hidden'));
+      }
+    });
+
+    audioMobile.addEventListener('timeupdate', function() {
+      const progress = (audioMobile.currentTime / audioMobile.duration) * 100;
+      progressBarMobile.style.width = progress + '%';
+      scrubberMobile.style.left = `calc(${progress}% - 10px)`;
+      timeDisplayMobile.textContent = formatTime(audioMobile.currentTime);
+    });
+
+    audioMobile.addEventListener('ended', function() {
+      playIconMobile.classList.remove('hidden');
+      pauseIconsMobile.forEach(icon => icon.classList.add('hidden'));
+      progressBarMobile.style.width = '0%';
+      scrubberMobile.style.left = '0%';
+    });
+  }
+
+  // Desktop Audio player functionality
+  const audioDesktop = document.getElementById('testimonialAudio-desktop');
+  const playBtnDesktop = document.getElementById('playBtn-desktop');
+  const progressBarDesktop = document.getElementById('progressBar-desktop');
+  const scrubberDesktop = document.getElementById('scrubber-desktop');
+  const timeDisplayDesktop = document.getElementById('timeDisplay-desktop');
+  
+  if (audioDesktop && playBtnDesktop) {
+    const playIconDesktop = playBtnDesktop.querySelector('.play-icon');
+    const pauseIconsDesktop = playBtnDesktop.querySelectorAll('.pause-icon');
+
+    // Format time helper function
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Update time display when metadata loads
+    audioDesktop.addEventListener('loadedmetadata', function() {
+      timeDisplayDesktop.textContent = formatTime(audioDesktop.currentTime);
+    });
+
+    playBtnDesktop.addEventListener('click', function() {
+      if (audioDesktop.paused) {
+        audioDesktop.play();
+        playIconDesktop.classList.add('hidden');
+        pauseIconsDesktop.forEach(icon => icon.classList.remove('hidden'));
+      } else {
+        audioDesktop.pause();
+        playIconDesktop.classList.remove('hidden');
+        pauseIconsDesktop.forEach(icon => icon.classList.add('hidden'));
+      }
+    });
+
+    audioDesktop.addEventListener('timeupdate', function() {
+      const progress = (audioDesktop.currentTime / audioDesktop.duration) * 100;
+      progressBarDesktop.style.width = progress + '%';
+      scrubberDesktop.style.left = `calc(${progress}% - 10px)`;
+      timeDisplayDesktop.textContent = formatTime(audioDesktop.currentTime);
+    });
+
+    audioDesktop.addEventListener('ended', function() {
+      playIconDesktop.classList.remove('hidden');
+      pauseIconsDesktop.forEach(icon => icon.classList.add('hidden'));
+      progressBarDesktop.style.width = '0%';
+      scrubberDesktop.style.left = '0%';
+    });
+  }
+
+  // Mobile Video player functionality
+  const videoMobile = document.getElementById('productVideo-mobile');
+  const playVideoBtnMobile = document.getElementById('playVideoBtn-mobile');
+  
+  if (videoMobile && playVideoBtnMobile) {
+    videoMobile.addEventListener('click', function() {
+      if (this.paused) {
+        playVideoBtnMobile.style.display = 'none';
+        this.play();
+      } else {
+        playVideoBtnMobile.style.display = 'flex';
+        this.pause();
+      }
+    });
+    
+    playVideoBtnMobile.addEventListener('click', function() {
+      this.style.display = 'none';
+      videoMobile.play();
+    });
+  }
+
+  // Desktop Video player functionality
+  const videoDesktop = document.getElementById('productVideo-desktop');
+  const playVideoBtnDesktop = document.getElementById('playVideoBtn-desktop');
+  
+  if (videoDesktop && playVideoBtnDesktop) {
+    videoDesktop.addEventListener('click', function() {
+      if (this.paused) {
+        playVideoBtnDesktop.style.display = 'none';
+        this.play();
+      } else {
+        playVideoBtnDesktop.style.display = 'flex';
+        this.pause();
+      }
+    });
+    
+    playVideoBtnDesktop.addEventListener('click', function() {
+      this.style.display = 'none';
+      videoDesktop.play();
+    });
+  }
+
+  // Smooth scrollable functionality for audio players
+  function setupAudioScrubber(progressContainer, scrubber, progressBar, audio) {
+    let isDragging = false;
+
+    // Click to seek
+    progressContainer.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const percent = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = percent * audio.duration;
+    });
+
+    function startDrag(e) {
+      isDragging = true;
+      document.body.style.userSelect = 'none';
+      scrubber.style.transition = 'none';
+      e.preventDefault();
+    }
+
+    function drag(e) {
+      if (!isDragging) return;
+      
+      const rect = progressContainer.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      let percent = (clientX - rect.left) / rect.width;
+      percent = Math.max(0, Math.min(1, percent));
+      
+      progressBar.style.width = (percent * 100) + '%';
+      scrubber.style.left = `calc(${percent * 100}% - 10px)`;
+      audio.currentTime = percent * audio.duration;
+    }
+
+    function stopDrag() {
+      if (isDragging) {
+        isDragging = false;
+        document.body.style.userSelect = '';
+        scrubber.style.transition = '';
+      }
+    }
+
+    // Mouse events
+    scrubber.addEventListener('mousedown', startDrag);
+    document.addEventListener('mousemove', drag);
+    document.addEventListener('mouseup', stopDrag);
+
+    // Touch events for mobile
+    scrubber.addEventListener('touchstart', startDrag);
+    document.addEventListener('touchmove', drag);
+    document.addEventListener('touchend', stopDrag);
+
+    progressContainer.addEventListener('mousedown', function(e) {
+      if (e.target !== scrubber) {
+        startDrag(e);
+        drag(e);
+      }
+    });
+
+    // Visual feedback
+    progressContainer.style.cursor = 'pointer';
+    scrubber.style.cursor = 'grab';
+  }
+
+  // Setup scrubbers for both mobile and desktop
+  const progressContainerMobile = document.querySelector('#scrubber-mobile').parentElement;
+  const progressContainerDesktop = document.querySelector('#scrubber-desktop').parentElement;
+
+  if (progressContainerMobile && scrubberMobile && progressBarMobile && audioMobile) {
+    setupAudioScrubber(progressContainerMobile, scrubberMobile, progressBarMobile, audioMobile);
+  }
+
+  if (progressContainerDesktop && scrubberDesktop && progressBarDesktop && audioDesktop) {
+    setupAudioScrubber(progressContainerDesktop, scrubberDesktop, progressBarDesktop, audioDesktop);
+  }
+</script>
+
+
+<style>
+  @keyframes strong-pulse {
+    0,
+    100% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+  }
+
+  .animate-pulse {
+    animation: strong-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* RIPPLE EFFECT */
+  @keyframes ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.3);
+      opacity: 0.7;
+    }
+  }
+
+  .animate-ripple {
+    animation: ripple 1.5s ease-out infinite;
+  }
+</style>
+
+
+{% schema %}
+  {
+    "name": "Energy How to Use",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Media Files"
+      },
+      {
+        "type": "text",
+        "id": "testimonial_image",
+        "label": "Testimonial Author Image",
+        "default": "hombre.png"
+      },
+      {
+        "type": "text",
+        "id": "testimonial_audio",
+        "label": "Testimonial Audio File",
+        "default": "audio-cesar-roque.mp3"
+      },
+      {
+        "type": "text",
+        "id": "video_url",
+        "label": "Video URL",
+        "default": "https://cdn.shopify.com/videos/c/o/v/6d880132058e49d19cc18ca614adb370.mp4",
+        "info": "Upload video to Settings → Files and paste URL here"
+      },
+      {
+        "type": "header",
+        "content": "Title Settings"
+      },
+      {
+        "type": "text",
+        "id": "title_line1",
+        "label": "Title Line 1",
+        "default": "APROVÉCHALO"
+      },
+      {
+        "type": "text",
+        "id": "title_line2",
+        "label": "Title Line 2",
+        "default": "AL MÁXIMO"
+      },
+      {
+        "type": "text",
+        "id": "title_line3",
+        "label": "Title Line 3 (Red)",
+        "default": "MÍRALO AQUÍ"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_line1",
+        "label": "Subtitle Line 1",
+        "default": "Revisa el paso a paso y algunas"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_line2",
+        "label": "Subtitle Line 2",
+        "default": "recomendaciones para el correcto funcionamiento"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial Settings"
+      },
+      {
+        "type": "text",
+        "id": "testimonial_quote",
+        "label": "Testimonial Quote",
+        "default": "CONSUMO MARS 1 HORA ANTES DE METERLE POWER AL GIMNASIO Y TAMBIÉN PARA ELEVAR LA TESTOSTERONA"
+      },
+      {
+        "type": "text",
+        "id": "testimonial_author",
+        "label": "Testimonial Author Name",
+        "default": "CÉSAR ROQUE OYARCE"
+      },
+      {
+        "type": "text",
+        "id": "time_display_initial",
+        "label": "Initial Time Display",
+        "default": "0:00"
+      },
+      {
+        "type": "text",
+        "id": "video_thumbnail_mobile",
+        "label": "Mobile Video Thumbnail URL (9:16)",
+        "default": "https://cdn.shopify.com/s/files/1/0715/8985/5399/files/PotenciaFX-thumbnail-9x16.jpg?v=1759165715",
+        "info": "Full URL to vertical video thumbnail"
+      },
+      {
+        "type": "text",
+        "id": "video_thumbnail_desktop",
+        "label": "Desktop Video Thumbnail URL (16:9)",
+        "default": "https://cdn.shopify.com/s/files/1/0715/8985/5399/files/PotenciaFX-thumbnail-16x9.jpg?v=1759165714",
+        "info": "Full URL to horizontal video thumbnail"
+      },
+      {
+        "type": "header",
+        "content": "Video Section"
+      },
+      {
+        "type": "text",
+        "id": "video_label",
+        "label": "Video Label",
+        "default": "PASO A PASO"
+      },
+      {
+        "type": "header",
+        "content": "CTA Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "cta_icon",
+        "label": "CTA Icon File",
+        "default": "kettlebell1.svg"
+      },
+      {
+        "type": "text",
+        "id": "cta_main_text",
+        "label": "CTA Main Text",
+        "default": "PÍDELO HOY"
+      },
+      {
+        "type": "text",
+        "id": "cta_sub_text",
+        "label": "CTA Sub Text",
+        "default": "(PAGALO AL RECIBIR)"
+      },
+      {
+        "type": "header",
+        "content": "Footer Text"
+      },
+      {
+        "type": "text",
+        "id": "footer_line1",
+        "label": "Footer Line 1",
+        "default": "(*) Paga en contraentrega"
+      },
+      {
+        "type": "text",
+        "id": "desktop_background",
+        "label": "Desktop Background Image",
+        "default": "fondo-16x9-energia-a-tope-como-usar.jpg"
+      },
+      {
+        "type": "text",
+        "id": "cta_url",
+        "label": "CTA Button URL",
+        
+      },
+      {
+        "type": "text",
+        "id": "mobile_background",
+        "label": "Mobile Background Image",
+        "default": "fondo-9x16-energia-a-tope-como-usar.png"
+      },
+      {
+        "type": "text",
+        "id": "footer_line2",
+        "label": "Footer Line 2",
+        "default": "(*) Págalo hasta en 12 cuotas"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Energy How to Use"
+      }
+    ]
+  }
+{% endschema %}

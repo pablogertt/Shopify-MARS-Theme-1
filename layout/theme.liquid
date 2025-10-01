@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | img_url: '180x180' }}">
+    {% endif %}
+    
+    {% # Inlined CSS Variables %}
+    {% render 'css-variables' %}
+
+    {% # Load and preload the critical CSS %}
+    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {% # Tailwind CDN %}
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'helvetica': ['Helvetica Neue', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+              'helvetica-light': ['Helvetica Neue Light', 'Helvetica Neue', 'sans-serif'],
+              'helvetica-compressed': ['Helvetica Compressed', 'Helvetica Neue', 'sans-serif'],
+              'helvetica-rounded': ['Helvetica Rounded', 'Helvetica Neue', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+   {% comment %} The Tailwindcss script above that tries
+    to configure the CDN is useless, so we have to define it here: {% endcomment %}
+   <style>
+      .font-condensed {
+        font-family: 'Helvetica Neue Condensed', 'Helvetica Neue', sans-serif;
+      }
+    </style>
+    {% # Social, title, etc. %}
+    {% render 'meta-tags' %}
+
+    {{ content_for_header }}
+    
+    <style>
+      /* Global reset for overflow issues */
+      * {
+        box-sizing: border-box;
+      }
+      
+      html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      
+      /* Ensure no section causes overflow */
+      section, header, footer, main {
+        overflow-x: hidden;
+        max-width: 100vw;
+      }
+    </style>
+    <style>
+      /* This is to landscape mobile or tablet can show everything respectably */
+        @media (orientation: landscape) and (max-width: 896px) {
+              html { font-size: 9px; }  /* shrink all rem-based sizes */
+              body { padding: 0; margin: 0; }
+              section { padding-inline: 0vw; }  /* responsive side padding */
+            }
+    </style>
+  </head>
+
+
+  {% # THESE ARE STYLES FOR THE CTA BUTTONS - DIFFERENT COLORS %}
+  <style>
+/* TAN */
+
+@keyframes subtle-pulse-tan {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgb(255, 217, 0));
+  }
+  50% {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 20px rgb(255, 217, 0));
+  }
+}
+
+.pulse-subtle-tan {
+  animation: subtle-pulse-tan 2s ease-in-out infinite;
+}
+
+/* YELLOW */
+
+
+@keyframes subtle-pulse-yellow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgb(255, 251, 0));
+  }
+  50% {
+    transform: scale(1.01);
+    filter: drop-shadow(0 0 20px rgb(255, 251, 0));
+  }
+}
+
+.pulse-subtle-yellow {
+  animation: subtle-pulse-yellow 2s ease-in-out infinite;
+}
+
+/* RED */
+@keyframes subtle-pulse-red {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgb(255, 0, 0));
+  }
+  50% {
+    transform: scale(1.01);
+    filter: drop-shadow(0 0 20px rgb(255, 0, 0));
+  }
+}
+
+.pulse-subtle-red {
+  animation: subtle-pulse-red 2s ease-in-out infinite;
+}
+
+/* BLUE */
+@keyframes subtle-pulse-blue {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgb(0, 174, 255));
+  }
+  50% {
+    transform: scale(1.01);
+    filter: drop-shadow(0 0 20px rgb(0, 174, 255));
+  }
+}
+
+.pulse-subtle-blue {
+  animation: subtle-pulse-blue 2s ease-in-out infinite;
+}
+  </style>
+
+
+
+
+  <body class="min-h-screen flex flex-col bg-black">
+    {% sections 'header-group' %}
+
+    <main class="flex-grow">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    
+  </body>
+
+  {% comment %} A/B TEST CONTROL - Change to 'default', 'for-ads' or 'boundless' {% endcomment %}
+  {% assign ab_test_variant = 'for-ads' %}
+
+  {% if template == 'index' %}
+    {% unless ab_test_variant == 'default' %}
+      <script>
+        // Allow ?view=variants to pass through, force everything else
+        if(window.location.search !== '?view=variants') {
+          {% if ab_test_variant == 'for-ads' %}
+            if(window.location.search !== '?view=for-ads') window.location.href = '/?view=for-ads';
+          {% elsif ab_test_variant == 'boundless' %}
+            if(window.location.search !== '?view=boundless') window.location.href = '/?view=boundless';
+          {% endif %}
+        }
+      </script>
+    {% endunless %}
+  {% endif %}
+
+
+</html>

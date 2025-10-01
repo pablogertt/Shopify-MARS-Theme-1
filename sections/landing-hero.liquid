@@ -1,0 +1,272 @@
+{% comment %}
+  Hero section for MARS landing page with Mars-themed background
+{% endcomment %}
+
+<section class="mt-6 landing-hero relative bg-black text-white overflow-hidden flex flex-col">
+  <!-- Video Background -->
+  <!-- Mobile Video (9:16) -->
+  <video
+    id="hero-video-mobile"
+    autoplay
+    muted
+    loop
+    playsinline
+    class="absolute -mt-[6.87rem] inset-0 w-[24.56rem] mx-auto object-cover opacity-80
+md:hidden">
+    <source src="{{ section.settings.mobile_video_file | default: 'video-mars-intro4-16x9.mp4' | asset_url }}" type="video/mp4">
+  </video>
+
+  <!-- Desktop Video (16:9) -->
+  <video
+    id="hero-video-desktop"
+    autoplay
+    muted
+    loop
+    playsinline
+    class="hidden absolute inset-0 w-full h-[50rem] object-contain opacity-80
+md:block md:-mt-[1rem]">
+    <source src="{{ section.settings.desktop_video_file | default: 'video-mars-intro4-16x9.mp4' | asset_url }}" type="video/mp4">
+  </video>
+
+  <!-- Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></div>
+
+  <!-- Content - changed from centered to flex column with space-between -->
+  <div class="relative z-10 flex flex-col text-center">
+    <!-- Top Section -->
+    <div>
+      <!-- Title -->
+      <h1 class="mb-4 mt-8
+      md:mt-7 md:mb-8">
+        <span class="block text-4xl font-black mb-1 whitespace-nowrap font-condensed
+        md:text-5xl" style="color: #CFAA6E;">
+          {{ section.settings.highlight_text }}
+        </span>
+        <span class="block text-xl font-bold text-white
+        md:hidden">
+          {{ section.settings.main_title }}
+        </span>
+      </h1>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="flex flex-col mt-[18.17rem] 
+    md:flex-col-reverse md:mt-[32rem]  bg1-white">
+      <!-- Description -->
+      <p class="px-20 line-clamp-4
+      text-xs italic font-medium
+      mx-auto leading-tighter opacity-90
+       md:texts-sm mb-3
+      md:px-156 md:max-w-[39rem] md:mt-2 md:line-clamp-2 md:leading-relaxed">
+        {{ section.settings.description }}
+      </p>
+
+      <!-- CTA Button -->
+      <div>
+        <a href="{{ section.settings.cta_url | default: '#comprar' }}" class=" 
+      inline-flex items-center justify-center gap-2 
+      bg-red-600 hover:bg-red-700 pulse-subtle-red
+      text-white text-xl scale-[0.80]
+      px-4 rounded-2xl transition-all
+      transform shadow-2xl
+      md:scale-90 md:px-6 md:py-2 md:text-2xl md1:mt-6
+      md:gap-14">
+          <img
+            src="{{ section.settings.cart_icon | default: 'cart.svg' | asset_url }}"
+            alt="Cart"
+            class="w-16 h-16 filter brightness-0 invert">
+          <div class="flex flex-col">
+            <span class="font-extrabold">
+              {{ section.settings.cta_text }}<br>
+            </span>
+            <span class="text-sm font-normal
+          md:text-base">
+              {{ section.settings.cta_subtext }}</span>
+          </div>
+          <img
+            src="{{ section.settings.cart_icon | default: 'cart.svg' | asset_url }}"
+            alt="Cart"
+            class="w-16 h-16 filter brightness-0 invert">
+        </a>
+
+        <!-- Payment Options -->
+        <p class="text-xs opacity-100 mb-2.5 mt-1 font-thin
+            md:hidden">
+          {{ section.settings.payment_text | newline_to_br }}
+        </p>
+      </div>
+
+      <!-- Benefits Icons -->
+      <div class="grid grid-cols-4 w-80 mx-auto w-62
+      md:w-[500px] md:gap-4 md:mb-10 md:hidden">
+        <!-- Benefit 1 -->
+        <div class="text-center">
+          <div class="bg-orange-400 w-12 h-12 mx-auto 
+          rounded-md flex items-center justify-center mb-1.5 shadow-lg
+          md:w-16 md:h-16 md:mb-3">
+            <img
+              src="{{  section.settings.benefit1_icon | default: 'pene.svg' | asset_url }}"
+              alt="Pasión"
+              class="p-1 w-full h-full">
+          </div>
+          <p class="text-[10px] font-bold uppercase tracking-wider
+          md:text-xs">
+            MÁXIMA<br>PASIÓN
+          </p>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="text-center">
+          <div class="bg-[#BF3E2F] w-12 h-12 mx-auto rounded-md flex items-center justify-center mb-1.5 shadow-lg
+          md:w-16 md:h-16 md:mb-3">
+            <img
+              src="{{ section.settings.benefit2_icon | default:   'energyboost8.svg' | asset_url }}"
+              alt="Potencia"
+              class="w-full h-full">
+          </div>
+          <p class="text-[10px] font-bold uppercase tracking-wider
+          md:text-xs">
+            MÁXIMA<br>POTENCIA
+          </p>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="text-center">
+          <div class="bg-gray-400 w-12 h-12 mx-auto rounded-md flex items-center justify-center mb-1.5 shadow-lg
+          md:w-16 md:h-16 md:mb-3">
+            <img
+              src="{{ section.settings.benefit3_icon | default: 'sonrisa.svg' | asset_url }}"
+              alt="Clientes Felices"
+              class="w-full h-full">
+          </div>
+          <p class="text-[10px] font-bold uppercase tracking-wider
+          md:text-xs">
+            CLIENTES<br>FELICES
+          </p>
+        </div>
+
+        <!-- Benefit 4 -->
+        <div class="text-center">
+          <div class="bg-yellow-400 w-12 h-12 mx-auto rounded-md flex items-center justify-center mb-1.5 shadow-lg
+          md:w-16 md:h-16 md:mb-3">
+            <img
+              src="{{ section.settings.benefit4_icon | default: 'check2.svg' | asset_url }}"
+              alt="Empieza Hoy"
+              class="w-full h-full">
+          </div>
+          <p class="text-[10px] font-bold uppercase tracking-wider
+          md:text-xs">
+            EMPIEZA<br>HOY
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<script></script>
+
+
+<style></style>
+
+{% schema %}
+  {
+    "name": "Landing Hero Section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "highlight_text",
+        "label": "Highlight Text",
+        "default": "¿BUSCAS RENDIR MÁS?"
+      },
+      {
+        "type": "text",
+        "id": "main_title",
+        "label": "Main Title",
+        "default": "ES MOMENTO DE PROBAR"
+      },
+      {
+        "type": "text",
+        "id": "mobile_video_file",
+        "label": "Mobile Video File (9:16)",
+        "default": "video-mars-intro4-9x16.mp4",
+        "info": "Upload video to Settings → Files and enter filename here"
+      },
+      {
+  "type": "text",
+  "id": "desktop_video_file",
+  "label": "Desktop Video File (16:9)",
+  "default": "video-mars-intro4-16x9.mp4",
+  "info": "Upload video to Settings → Files and enter filename here"
+},
+      {
+        "type": "image_picker",
+        "id": "product_image",
+        "label": "Product Image"
+      },
+      {
+        "type": "text",
+        "id": "cart_icon",
+        "label": "Cart Icon File",
+        "default": "cart.svg",
+        "info": "SVG or image file for cart icon"
+      },
+      {
+        "type": "textarea",
+        "id": "description",
+        "label": "Description",
+        "default": "MARS es 100% natural, potenciado con Tongkat Ali, Horny Goat Weed (Chino) y más de 30 componentes enfocados en que despiertes el león que llevas dentro..."
+      },
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "CTA Text",
+        "default": "COMPRAR"
+      },
+      {
+        "type": "text",
+        "id": "cta_subtext",
+        "label": "CTA Subtext",
+        "default": "PÁGALO AL RECIBIR"
+      },
+      {
+        "type": "textarea",
+        "id": "payment_text",
+        "label": "Payment Options Text",
+        "default": "(*) Paga en contraentrega\n(*) Págalo hasta en 12 cuotas"
+      },
+      {
+        "type": "text",
+        "id": "cta_url",
+        "label": "CTA Button URL",
+        
+      },
+      {
+        "type": "text",
+        "id": "benefit1_icon",
+        "label": "Benefit 1 Icon",
+        "default": "pene.svg"
+      },
+      {
+        "type": "text",
+        "id": "benefit2_icon",
+        "label": "Benefit 2 Icon",
+        "default": "energyboost8.svg"
+      },
+      {
+        "type": "text",
+        "id": "benefit3_icon",
+        "label": "Benefit 3 Icon",
+        "default": "sonrisa.svg"
+      },
+      {
+        "type": "text",
+        "id": "benefit4_icon",
+        "label": "Benefit 4 Icon",
+        "default": "check2.svg"
+      }
+    ]
+  }
+{% endschema %}

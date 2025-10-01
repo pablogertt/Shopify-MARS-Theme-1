@@ -1,0 +1,414 @@
+{% comment %}
+  Testimonials section - What people who tried it say
+{% endcomment %}
+
+<section id="testimonials" class="testimonials relative bg-black text-white">
+  
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden">
+    <!-- Background image (no opacity) -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-quienes-probaron.png' | asset_url }}"
+      alt="Background"
+      class="absolute -mt-[7.37rem] right-32 h-[37.34rem] object-cover">
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col px-4 py-8">
+
+      <!-- Title -->
+      <div class="text-center">
+        <h2 class="text-[28px] font-black scale-y-[1.1] leading-[0.9]">
+          <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+          <span class="text-white">{{ section.settings.title_line2 }}</span><br>
+          <span style="color: #EEC048;">{{ section.settings.title_line3 }}</span>
+        </h2>
+      </div>
+
+      <!-- 5 Stars -->
+      <div class="flex justify-center mb-4">
+        <img
+          src="{{ section.settings.stars_image | default: '5 estrellas.svg' | asset_url }}"
+          alt="5 stars"
+          class="w-36">
+      </div>
+
+      <!-- Rating bars -->
+      <div class="mb-6 px-4 mx-auto">
+        {{ section.settings.rating_bars_svg | default: 'contabilizacion.svg' | inline_asset_content }}
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-2 gap-3 mb-8">
+        <!-- Testimonial 1 -->
+        <div class="overflow-hidden">
+          <img
+            src="{{ section.settings.testimonial1_image | default: 'Testimonio 01.png' | asset_url }}"
+            alt="{{ section.settings.testimonial1_alt }}"
+            class="w-full h-full object-cover">
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="overflow-hidden">
+          <img
+            src="{{ section.settings.testimonial2_image | default: 'Testimonio 02.png' | asset_url }}"
+            alt="{{ section.settings.testimonial2_alt }}"
+            class="w-full h-full object-cover">
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="overflow-hidden">
+          <img
+            src="{{ section.settings.testimonial3_image | default: 'Testimonio 03.png' | asset_url }}"
+            alt="{{ section.settings.testimonial3_alt }}"
+            class="w-full h-full object-cover">
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="overflow-hidden">
+          <img
+            src="{{ section.settings.testimonial4_image | default: 'Testimonio 04.png' | asset_url }}"
+            alt="{{ section.settings.testimonial4_alt }}"
+            class="w-full h-full object-cover">
+        </div>
+
+        <!-- Testimonial 5 -->
+        <div class="overflow-hidden">
+          <img
+            src="{{ section.settings.testimonial5_image | default: 'Testimonio 05.png' | asset_url }}"
+            alt="{{ section.settings.testimonial5_alt }}"
+            class="w-full h-full object-cover">
+        </div>
+
+        <!-- Testimonial 6 -->
+        <div class="overflow-hidden">
+          <img
+            src="{{ section.settings.testimonial6_image | default: 'Testimonio 06.png' | asset_url }}"
+            alt="{{ section.settings.testimonial6_alt }}"
+            class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="mt-6">
+        <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center mx-auto
+          bg-[#EEC048]   pulse-subtle-yellow w-[14.74rem] max-w-sm h-16 text-center
+          rounded-2xl gap-x-[13px]">
+          <img
+            src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+            alt="Potencia"
+            class="-mr-4 h-10">
+          <div>
+            <p class="text-black font-black text-lg whitespace-nowrap">{{ section.settings.cta_main_text }}</p>
+            <p class="text-xs text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+          </div>
+          <img
+            src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+            alt="Potencia"
+            class="-ml-4 h-10">
+        </a>
+
+        <p class="text-xs font-thin text-center text-white/80 mt-3">
+          {{ section.settings.footer_line1 }}<br>
+          {{ section.settings.footer_line2 }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block relative min-h-[50rem] ">
+    <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-quienes-probaron.png' | asset_url }}"
+      alt="Background"
+      class="absolute inset-0 w-1full h-[50rem] mx-auto right-56 object-cover">
+
+    <!-- Content Container -->
+    <div class="relative z-10">
+      <div class="max-w-7xl mx-auto px-8 py-20">
+        
+        <!-- Two Column Layout -->
+        <div class="flex gap-16 items-center">
+          
+          <!-- Left Column - Title, Stars, Rating bars -->
+          <div class="flex-1 flex flex-col justify-center items-center max-w-md">
+            <!-- Title -->
+            <div class="">
+              <h2 class="text-7xl font-condensed leading-[1] text-center">
+                <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+                <span class="text-white">{{ section.settings.title_line2 }}</span><br>
+                <span style="color: #EEC048;">{{ section.settings.title_line3 }}</span>
+              </h2>
+            </div>
+
+            <!-- 5 Stars -->
+            <div class="flex justify-start mb-8">
+              <img
+                src="{{ section.settings.stars_image | default: '5 estrellas.svg' | asset_url }}"
+                alt="5 stars"
+                class="w-48">
+            </div>
+
+            <!-- Rating bars -->
+            <div class="mb-10 max-w-sm scale-[1.2]
+            [@media(max-width:896px)]:scale-[0.8]
+            [@media(max-width:896px)]:mr-52
+            ">
+              {{ section.settings.rating_bars_svg | default: 'contabilizacion.svg' | inline_asset_content }}
+            </div>
+          </div>
+
+          <!-- Right Column - Testimonials Grid -->
+          <div class="flex-1">
+            <div class="grid grid-cols-2 gap-6 max-w-3xl">
+              <!-- Testimonial 1 -->
+              <div class="rounded-lg overflow-hidden">
+                <img
+                  src="{{ section.settings.testimonial1_image | default: 'Testimonio 01.png' | asset_url }}"
+                  alt="{{ section.settings.testimonial1_alt }}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+
+              <!-- Testimonial 2 -->
+              <div class="rounded-lg overflow-hidden">
+                <img
+                  src="{{ section.settings.testimonial2_image | default: 'Testimonio 02.png' | asset_url }}"
+                  alt="{{ section.settings.testimonial2_alt }}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+
+              <!-- Testimonial 3 -->
+              <div class="rounded-lg overflow-hidden">
+                <img
+                  src="{{ section.settings.testimonial3_image | default: 'Testimonio 03.png' | asset_url }}"
+                  alt="{{ section.settings.testimonial3_alt }}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+
+              <!-- Testimonial 4 -->
+              <div class="rounded-lg overflow-hidden">
+                <img
+                  src="{{ section.settings.testimonial4_image | default: 'Testimonio 04.png' | asset_url }}"
+                  alt="{{ section.settings.testimonial4_alt }}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+
+              <!-- Testimonial 5 -->
+              <div class="rounded-lg overflow-hidden">
+                <img
+                  src="{{ section.settings.testimonial5_image | default: 'Testimonio 05.png' | asset_url }}"
+                  alt="{{ section.settings.testimonial5_alt }}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+
+              <!-- Testimonial 6 -->
+              <div class="rounded-lg overflow-hidden">
+                <img
+                  src="{{ section.settings.testimonial6_image | default: 'Testimonio 06.png' | asset_url }}"
+                  alt="{{ section.settings.testimonial6_alt }}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Testimonials",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Background & Images"
+      },
+      {
+        "type": "text",
+        "id": "background_image",
+        "label": "Background Image",
+        "default": "fondo-quienes-probaron.png"
+      },
+      {
+        "type": "text",
+        "id": "stars_image",
+        "label": "5 Stars Image",
+        "default": "5 estrellas.svg"
+      },
+      {
+        "type": "text",
+        "id": "rating_bars_svg",
+        "label": "Rating Bars SVG File",
+        "default": "contabilizacion.svg"
+      },
+      {
+        "type": "header",
+        "content": "Title Settings"
+      },
+      {
+        "type": "text",
+        "id": "title_line1",
+        "label": "Title Line 1 (White)",
+        "default": "¿QUÉ DICEN"
+      },
+      {
+        "type": "text",
+        "id": "title_line2",
+        "label": "Title Line 2 (White)",
+        "default": "QUIENES YA LO"
+      },
+      {
+        "type": "text",
+        "id": "title_line3",
+        "label": "Title Line 3 (Yellow)",
+        "default": "PROBARON?"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial 1"
+      },
+      {
+        "type": "text",
+        "id": "testimonial1_image",
+        "label": "Testimonial 1 Image",
+        "default": "Testimonio 01.png"
+      },
+      {
+        "type": "text",
+        "id": "testimonial1_alt",
+        "label": "Testimonial 1 Alt Text",
+        "default": "Javier Soto testimonial"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial 2"
+      },
+      {
+        "type": "text",
+        "id": "testimonial2_image",
+        "label": "Testimonial 2 Image",
+        "default": "Testimonio 02.png"
+      },
+      {
+        "type": "text",
+        "id": "testimonial2_alt",
+        "label": "Testimonial 2 Alt Text",
+        "default": "Eduardo Paredes testimonial"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial 3"
+      },
+      {
+        "type": "text",
+        "id": "testimonial3_image",
+        "label": "Testimonial 3 Image",
+        "default": "Testimonio 03.png"
+      },
+      {
+        "type": "text",
+        "id": "testimonial3_alt",
+        "label": "Testimonial 3 Alt Text",
+        "default": "Jorge Quispe testimonial"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial 4"
+      },
+      {
+        "type": "text",
+        "id": "testimonial4_image",
+        "label": "Testimonial 4 Image",
+        "default": "Testimonio 04.png"
+      },
+      {
+        "type": "text",
+        "id": "testimonial4_alt",
+        "label": "Testimonial 4 Alt Text",
+        "default": "Carlos Mendoza testimonial"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial 5"
+      },
+      {
+        "type": "text",
+        "id": "testimonial5_image",
+        "label": "Testimonial 5 Image",
+        "default": "Testimonio 05.png"
+      },
+      {
+        "type": "text",
+        "id": "testimonial5_alt",
+        "label": "Testimonial 5 Alt Text",
+        "default": "Ricardo Vargas testimonial"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial 6"
+      },
+      {
+        "type": "text",
+        "id": "testimonial6_image",
+        "label": "Testimonial 6 Image",
+        "default": "Testimonio 06.png"
+      },
+      {
+        "type": "text",
+        "id": "testimonial6_alt",
+        "label": "Testimonial 6 Alt Text",
+        "default": "Marco Chavez testimonial"
+      },
+      {
+        "type": "header",
+        "content": "CTA Button"
+      },
+      {
+        "type": "text",
+        "id": "cta_icon",
+        "label": "CTA Icon",
+        "default": "cart.svg"
+      },
+      {
+        "type": "text",
+        "id": "cta_main_text",
+        "label": "CTA Main Text",
+        "default": "COMIENZA HOY"
+      },
+      {
+        "type": "text",
+        "id": "cta_sub_text",
+        "label": "CTA Sub Text",
+        "default": "(PAGALO AL RECIBIR)"
+      },
+      {
+        "type": "header",
+        "content": "Footer Text"
+      },
+      {
+        "type": "text",
+        "id": "footer_line1",
+        "label": "Footer Line 1",
+        "default": "(*) Paga en contraentrega"
+      },
+      {
+  "type": "text",
+  "id": "cta_url",
+  "label": "CTA Button URL",
+  
+},{
+        "type": "text",
+        "id": "footer_line2",
+        "label": "Footer Line 2",
+        "default": "(*) Págalo hasta en 12 cuotas"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Testimonials"
+      }
+    ]
+  }
+{% endschema %}

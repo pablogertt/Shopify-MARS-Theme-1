@@ -1,0 +1,416 @@
+{% comment %}
+  Saludable Siempre - Final CTA Section
+{% endcomment %}
+
+<section id="saludable-siempre" class="relative bg-black text-white min-h-screen overflow-hidden">
+
+
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden relative">
+    <!-- Starry Background -->
+    <div class="absolute inset-0">
+      <!-- Base dark background -->
+      <div class="absolute inset-0 bg-gradient-to-b from-gray-900 via-black to-black"></div>
+
+      <!-- Stars Background -->
+      <img
+        src="{{ section.settings.mobile_stars_bg | default: 'portrait-stars.png' | asset_url }}"
+        alt="Stars"
+        class="absolute inset-0 w-full h-full object-cover">
+
+      <!-- Milky way effect -->
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-1/4 right-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl transform rotate-45"></div>
+        <div class="absolute bottom-1/4 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+      </div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="relative z-10 flex flex-col items-center px-6 py-16 min-h-screen">
+
+      <!-- Logo and Header -->
+      <div class="text-center mb-12">
+        <!-- Logo -->
+        <div class="mb-4">
+          <img
+            src="{{ section.settings.logo_image | default: 'logo.png' | asset_url }}"
+            alt="Saludable Siempre"
+            class="w-32 h-32 mx-auto mb-3"
+            style="filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));">
+        </div>
+
+        <!-- Tagline -->
+        <p class="text-base font-light text-gray-300 mt-4">
+          {{ section.settings.company_tagline }}
+        </p>
+      </div>
+
+      <!-- Products Section -->
+      <div class="flex gap-8 items-center justify-center mt-8 mb-12 flex-grow px-4">
+
+        <!-- MARS Product -->
+        <div class="text-center relative flex-1 max-w-[200px]">
+          <!-- Red glow effect -->
+          <div class="absolute -inset-10 bg-red-600/20 rounded-full blur-2xl"></div>
+
+          <!-- Product Image -->
+          <div class="relative z-10 mb-3">
+            <img
+              src="{{ section.settings.mars_product_image | default: 'supplement-mars.png' | asset_url }}"
+              alt="MARS Supplement"
+              class="w-32 h-auto mx-auto"
+              style="filter: drop-shadow(0 10px 30px rgba(220, 38, 38, 0.6));">
+          </div>
+
+          <!-- Product Name -->
+          <h2 class="text-2xl font-bold mb-2" style="text-shadow: 0 0 15px rgba(220, 38, 38, 0.8), 0 0 30px rgba(220, 38, 38, 0.4);">MARS</h2>
+
+          <!-- CTA Button -->
+          <a
+            href="{{ section.settings.mars_product_url | default: '/products/mars-potencia-testosterona' }}"
+            class="inline-flex items-center gap-1 bg-red-600 text-white px-4 py-2  rounded-[0.8rem] font-bold text-sm"
+            style="filter: drop-shadow(0 5px 20px rgba(220, 38, 38, 0.6));">
+            <img
+              src="{{ section.settings.cart_icon | default: 'cart.svg' | asset_url }}"
+              alt="Cart"
+              class="h-4 filter brightness-0 invert">
+            {{ section.settings.mars_button_text }}
+          </a>
+
+          <!-- Description -->
+          <p class="text-[10px] text-gray-400 mt-2">
+            {{ section.settings.mars_description }}
+          </p>
+        </div>
+
+        <!-- VENUS Product -->
+        <div class="text-center relative flex-1 max-w-[200px]">
+          <!-- Yellow glow effect -->
+          <div class="absolute -inset-10 bg-yellow-500/20 rounded-full blur-2xl"></div>
+
+          <!-- Product Image -->
+          <div class="relative z-10 mb-3">
+            <img
+              src="{{ section.settings.venus_product_image | default: 'supplement-venus.png' | asset_url }}"
+              alt="VENUS Supplement"
+              class="w-32 h-auto mx-auto"
+              style="filter: drop-shadow(0 10px 30px rgba(234, 179, 8, 0.6));">
+          </div>
+
+          <!-- Product Name -->
+          <h2 class="text-2xl font-bold mb-2" style="text-shadow: 0 0 15px rgba(234, 179, 8, 0.8), 0 0 30px rgba(234, 179, 8, 0.4);">VENUS</h2>
+
+          <!-- CTA Button -->
+          <a
+            href="{{ section.settings.venus_product_url | default: '#' }}"
+            class="inline-flex items-center gap-1 pointer-events-none bg-yellow-500 text-white px-4 py-2  rounded-[0.8rem] font-bold text-sm"
+            style="filter: drop-shadow(0 5px 20px rgba(234, 179, 8, 0.6));">
+            <img
+              src="{{ section.settings.coming_soon_icon | default: 'check-time-icon.svg' | asset_url }}"
+              alt="Coming Soon"
+              class="h-4 filter brightness-0 invert">
+            PRONTO
+          </a>
+
+          <!-- Description -->
+          <p class="text-[10px] text-gray-400 mt-2">
+            {{ section.settings.venus_description }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="text-center mb-8">
+        <img
+          src="{{ section.settings.payment_methods_image | default: 'payment-methods.png' | asset_url }}"
+          alt="Payment Methods"
+          class="h-10 mx-auto">
+        <p class="text-xs text-gray-500 mt-2">Aceptamos todos los medios de pago</p>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center text-gray-500 text-xs">
+        <p class="mb-1">Saludable Siempre 2025 © Todos los derechos reservados.</p>
+        <p class="text-xs">
+          {{ section.settings.business_name }}<br>
+          {{ section.settings.business_ruc }}
+        </p>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block">
+
+    <!-- Starry Background -->
+    <div class="absolute inset-0">
+      <!-- Base dark background -->
+      <div class="absolute inset-0 bg-gradient-to-b from-gray-900 via-black to-black"></div>
+
+      <!-- Stars Background -->
+      <img
+        src="{{ section.settings.mobile_stars_bg | default: 'portrait-stars.png' | asset_url }}"
+        alt="Stars"
+        class="absolute 1opacity-10 inset-0 w-full h-full object-cover">
+
+      <!-- Milky way effect -->
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl transform rotate-45"></div>
+        <div class="absolute bottom-1/4 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+      </div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="relative z-10 flex flex-col items-center justify-center min-h-screen px-8 py-10">
+
+      <!-- Logo and Header -->
+      <div class="text-center mb-16">
+        <!-- Logo -->
+        <div class="mb-6">
+          <img
+            src="{{ section.settings.logo_image | default: 'logo.png' | asset_url }}"
+            alt="Saludable Siempre"
+            class="h-[25rem] mx-auto mb-4"
+            style="filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));">
+        </div>
+
+        <!-- Tagline -->
+        <p class="text-3xl font-extralight text-gray-300 max-w-md mx-auto">
+          {{ section.settings.company_tagline }}
+        </p>
+      </div>
+
+      <!-- Products Section -->
+      <div class=" mt-[9rem] flex gap-32 items-center justify-center mb-16">
+
+        <!-- MARS Product -->
+        <div class="text-center relative">
+          <!-- Red glow effect -->
+          <div class="absolute -inset-20 bg-red-6100/20 rounded-full blur-3xl"></div>
+
+          <!-- Product Image -->
+          <div class="relative z-10 mb-6">
+            <img
+              src="{{ section.settings.mars_product_image | default: 'supplement-mars.png' | asset_url }}"
+              alt="MARS Supplement"
+              class="w-72  h-auto mx-auto"
+              style="filter: drop-shadow(0 20px 60px rgba(220, 38, 38, 0.6));">
+          </div>
+
+          <!-- Product Name -->
+          <h2 class="text-5xl font-bold mb-4" style="text-shadow: 0 0 10px rgba(220, 38, 38, 0.8), 0 0 60px rgba(220, 38, 38, 0.4);">MARS</h2>
+
+          <!-- CTA Button -->
+          <a
+            href="{{ section.settings.mars_product_url | default: '/products/mars-potencia-testosterona' }}"
+            class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 h-[64px] rounded-[1.2rem] font-bold transition-all transform hover:scale-105"
+            style="filter: drop-shadow(0 10px 70px rgba(220, 38, 38, 0.6));">
+            <img
+              src="{{ section.settings.cart_icon | default: 'cart.svg' | asset_url }}"
+              alt="Cart"
+              class="h-10 filter brightness-0 invert">
+            {{ section.settings.mars_button_text }}
+          </a>
+
+          <!-- Description -->
+          <p class="text-sm text-gray-400 mt-6 max-w-xs">
+            {{ section.settings.mars_description }}
+          </p>
+        </div>
+
+        <!-- VENUS Product -->
+        <div class="text-center relative">
+          <!-- Yellow glow effect -->
+          <div class="absolute -inset-20 bg-yellow-5001/20 rounded-full blur-3xl"></div>
+
+          <!-- Product Image -->
+          <div class="relative z-10 mb-6">
+            <img
+              src="{{ section.settings.venus_product_image | default: 'supplement-venus.png' | asset_url }}"
+              alt="VENUS Supplement"
+              class="w-72 h-auto mx-auto"
+              style="filter: drop-shadow(0 10px 50px rgba(234, 179, 8, 0.6));">
+          </div>
+
+          <!-- Product Name -->
+          <h2 class="text-5xl font-bold mb-4" style="text-shadow: 0 0 10px rgba(234, 179, 8, 0.6), 0 0 60px rgba(234, 179, 8, 0.6);">VENUS</h2>
+
+          <!-- CTA Button -->
+          <a
+            href="{{ section.settings.venus_product_url | default: '#' }}"
+            class="inline-flex items-center gap-2 
+              pointer-events-none
+            bg-yellow-500 hover:bg-yellow-600 text-white px-6 h-[64px]  rounded-[1.2rem] font-bold transition-all transform hover:scale-105"
+            style="filter: drop-shadow(0 10px 50px rgba(234, 179, 8, 0.6));">
+            <img
+              src="{{ section.settings.coming_soon_icon | default: 'check-time-icon.svg' | asset_url }}"
+              alt="Coming Soon"
+              class="h-7  filter brightness-0 invert">
+            PRONTO
+          </a>
+
+          <!-- Description -->
+          <p class="text-sm text-gray-400 mt-6 max-w-xs">
+            {{ section.settings.venus_description }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="text-center mt-32 mb-8">
+        <img
+          src="{{ section.settings.payment_methods_image | default: 'payment-methods.png' | asset_url }}"
+          alt="Payment Methods"
+          class="h-24 mx-auto hover:opacity-100 transition-opacity">
+        <p class="-mt-1.5 font-light text-gray-500">Aceptamos todos los medios de pago</p>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center text-gray-500 text-base mt-36">
+        <p class="mb-2">Saludable Siempre 2025 © Todos los derechos reservados.</p>
+        <p class="">
+          {{ section.settings.business_name }}<br>
+          {{ section.settings.business_ruc }}
+        </p>
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+</section>
+
+{% schema %}
+  {
+    "name": "Saludable Siempre",
+    "settings": [
+      {
+        "type": "header",
+        "content": "This section is desktop-only"
+      },
+      {
+        "type": "text",
+        "id": "mobile_stars_bg",
+        "label": "Mobile Stars Background",
+        "default": "portrait-stars.png"
+      },
+      {
+        "type": "text",
+        "id": "desktop_stars_bg",
+        "label": "Desktop Stars Background",
+        "default": "portrait-stars.png"
+      },
+      {
+        "type": "text",
+        "id": "logo_image",
+        "label": "Logo Image",
+        "default": "logo.png"
+      },
+      {
+        "type": "text",
+        "id": "mars_product_image",
+        "label": "MARS Product Image",
+        "default": "supplement-mars.png"
+      },
+      {
+        "type": "text",
+        "id": "venus_product_image",
+        "label": "VENUS Product Image",
+        "default": "supplement-venus.png"
+      },
+      {
+        "type": "text",
+        "id": "mars_product_url",
+        "label": "MARS Product URL",
+        "default": "/products/mars-potencia-testosterona"
+      },
+      {
+        "type": "text",
+        "id": "venus_product_url",
+        "label": "VENUS Product URL",
+        "default": "#"
+      },
+      {
+        "type": "text",
+        "id": "cart_icon",
+        "label": "Cart Icon",
+        "default": "cart.svg"
+      },
+      {
+        "type": "text",
+        "id": "coming_soon_icon",
+        "label": "Coming Soon Icon",
+        "default": "check-time-icon.svg"
+      },
+      {
+        "type": "text",
+        "id": "payment_methods_image",
+        "label": "Payment Methods Image",
+        "default": "payment-methods.png"
+      },
+      {
+        "type": "text",
+        "id": "company_tagline",
+        "label": "Company Tagline",
+        "default": "Bienestar que perdura,<br>salud para tu vida."
+      },
+      {
+        "type": "text",
+        "id": "mars_button_text",
+        "label": "MARS Button Text",
+        "default": "COMPRAR"
+      },
+      {
+        "type": "text",
+        "id": "venus_button_text",
+        "label": "VENUS Button Text",
+        "default": "PRONTO"
+      },
+      {
+        "type": "text",
+        "id": "mars_description",
+        "label": "MARS Description",
+        "default": "Ayuda a restaurar el<br>león que llevas dentro."
+      },
+      {
+        "type": "text",
+        "id": "venus_description",
+        "label": "VENUS Description",
+        "default": "Que la falta de deseo<br>no sea más un problema."
+      },
+      {
+        "type": "text",
+        "id": "payment_text",
+        "label": "Payment Methods Text",
+        "default": "Aceptamos todos los medios de pago"
+      },
+      {
+        "type": "text",
+        "id": "copyright_text",
+        "label": "Copyright Text",
+        "default": "Saludable Siempre 2025 © Todos los derechos reservados."
+      },
+      {
+        "type": "text",
+        "id": "business_name",
+        "label": "Business Name",
+        "default": "CORPORACION MEL & NETO E.I.R.L."
+      },
+      {
+        "type": "text",
+        "id": "business_ruc",
+        "label": "Business RUC",
+        "default": "RUC: 20612802573"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Saludable Siempre"
+      }
+    ]
+  }
+{% endschema %}

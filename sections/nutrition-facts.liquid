@@ -1,0 +1,480 @@
+{% comment %}
+  Nutrition Facts section - What it contains and how to take it
+{% endcomment %}
+
+<section id="nutrition-facts" class="mx-auto nutrition-facts relative bg-black text-white mt-5 ">
+
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden
+  [@media(min-width:33rem)]:min-h-[60rem]">
+      <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-nutrition.png' | asset_url }}"
+      alt="Background"
+      class="absolute inset-0 h-[49.13rem] mt-[7.37rem] object-cover">
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col px-4 py-8">
+
+      <!-- Section 1: What it contains -->
+      <div class="mb-8">
+        <h2 class="text-3xl font-black text-center tracking-tighter scale-y-[1.1]">
+          <span style="color: #EEC048;">{{ section.settings.section1_title }}</span>
+        </h2>
+        <p class="text-[12px] italic font-medium text-center text-white/80 mb-4">
+          {{ section.settings.section1_subtitle }}
+        </p>
+
+        <!-- Nutrition Facts Image with golden border -->
+        <div class="flex justify-center gap-x-2">
+          <div class="rounded-2xl overflow-hidden inline-block">
+            <img
+              src="{{ section.settings.bottle_image | default: 'Frasco.png' | asset_url }}"
+              alt="Supplement Facts"
+              class="h-56">
+          </div>
+          <div class="rounded-2xl overflow-hidden inline-block">
+            <img
+              src="{{ section.settings.facts_image | default: 'Facts.png' | asset_url }}"
+              alt="Supplement Facts"
+              class="h-56">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: How to take it -->
+      <div class="mb-8">
+        <h2 class="text-3xl font-black text-center tracking-tighter scale-y-[1.1] whitespace-nowrap">
+          <span class="text-white">{{ section.settings.section2_title }}</span>
+        </h2>
+        <p class="text-[12px] italic text-center font-medium text-white/80 mb-6">
+          {{ section.settings.section2_subtitle }}
+        </p>
+
+        <!-- Instructions list -->
+        <div class="space-y-4 px-2">
+          <!-- Recommended dose -->
+          <div class="flex gap-2 items-start">
+            <img
+              src="{{ section.settings.instruction1_icon | default: 'capsulas.svg' | asset_url }}"
+              alt="Capsules"
+              class="w-12 h-12 flex-shrink-0"
+              style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%) drop-shadow(1px 1px 1px rgba(255, 215, 0, 0.5));">
+            <div>
+              <h3 style="color: #EEC048;" class="font-bold text-sm">{{ section.settings.instruction1_title }}</h3>
+              <p class="text-sm">{{ section.settings.instruction1_description }}</p>
+            </div>
+          </div>
+
+          <!-- When to take -->
+          <div class="flex gap-2 items-start">
+            <img
+              src="{{ section.settings.instruction2_icon | default: 'reloj.svg' | asset_url }}"
+              alt="Clock"
+              class="w-12 h-12 flex-shrink-0"
+              style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+            <div>
+              <h3 style="color: #EEC048;" class="font-bold text-sm">{{ section.settings.instruction2_title }}</h3>
+              <p class="text-sm italic">{{ section.settings.instruction2_description }}</p>
+            </div>
+          </div>
+
+          <!-- What to take with -->
+          <div class="flex gap-2 items-start">
+            <img
+              src="{{ section.settings.instruction3_icon | default: 'vasoagua.svg' | asset_url }}"
+              alt="Glass of water"
+              class="w-12 h-12 flex-shrink-0"
+              style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+            <div>
+              <h3 style="color: #EEC048;" class="font-bold text-sm">{{ section.settings.instruction3_title }}</h3>
+              <p class="text-sm italic">{{ section.settings.instruction3_description }}</p>
+            </div>
+          </div>
+
+          <!-- Suggested usage time -->
+          <div class="flex gap-2 items-start">
+            <img
+              src="{{ section.settings.instruction4_icon | default: 'calendario.svg' | asset_url }}"
+              alt="Calendar"
+              class="w-12 h-12 flex-shrink-0"
+              style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+            <div>
+              <h3 style="color: #EEC048;" class="font-bold text-sm">{{ section.settings.instruction4_title }}</h3>
+              <p class="text-sm italic">{{ section.settings.instruction4_description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="mt-6">
+        <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center mx-auto
+          bg-[#EEC048]   pulse-subtle-yellow w-[14.74rem] max-w-sm h-16 text-center
+          rounded-2xl gap-x-[18px]">
+          <img
+            src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+            alt="Potencia"
+            class="-mr-4 h-10">
+          <div>
+            <p class="text-black font-black text-lg whitespace-nowrap">PÍDELO HOY</p>
+            <p class="text-xs text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+          </div>
+          <img
+            src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+            alt="Potencia"
+            class="-ml-4 h-10">
+        </a>
+
+        <p class="text-xs font-thin text-center text-white/80 mt-3">
+          {{ section.settings.footer_line1 }}<br>
+          {{ section.settings.footer_line2 }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="mx-auto hidden md:block relative">
+      <!-- Background image -->
+    <img
+      src="{{section.settings.stars_background | default: 'stars.jpg' | asset_url }}"
+      alt="Background"
+      class="absolute inset-0 w-full h-full object-cover opacity-30">
+
+    <!-- Content Container -->
+    <div class="relative z-10 max-w-[100rem] mx-auto">
+      <div class="mx-auto px-8 py-20">
+
+        <!-- Two Column Layout -->
+        <div class="flex justify-center gap-16 ">
+
+          <!-- Left Column - What it contains -->
+          <div class="">
+            <h2 class="text-7xl font-condensed text-center mb-4">
+              <span style="color: #EEC048;">{{ section.settings.section1_title }}</span>
+            </h2>
+            <p class="text-xl italic font-medium text-center text-white mb-8">
+              {{ section.settings.section1_subtitle }}
+            </p>
+
+            <!-- Nutrition Facts Images -->
+            <div class="flex justify-center items-center bg-purpl1e-500 gap-x-8">
+              <div class="overflow-hidden inline-block">
+                <img
+                  src="{{ section.settings.bottle_image | default: 'Frasco.png' | asset_url }}"
+                  alt="Bottle"
+                  class="h-80 w-[14rem]">
+              </div>
+              <div class="overflow-hidden inline-block">
+                <img
+                  src="{{ section.settings.facts_image | default: 'Facts.png' | asset_url }}"
+                  alt="Supplement Facts"
+                  class="h-96 w-[25rem]">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column - How to take it -->
+          <div class="flex flex-col justify-center items-center">
+
+            <h2 class="text-7xl line-clamp-1 w-[37rem] 
+              font-condensed text-center mb-4">
+              <span class="text-white">{{ section.settings.section2_title }}</span>
+            </h2>
+            <p class="text-xl italic text-center font-medium text-white mb-10">
+              {{ section.settings.section2_subtitle }}
+            </p>
+
+            <!-- Instructions list -->
+            <div class=" space-y1-4 ml-2 w-[30rem] m1ax-w-4xl
+              ">
+              <!-- Recommended dose -->
+              <div class="flex gap-4 items-start">
+                <img
+                  src="{{ section.settings.instruction1_icon | default: 'capsulas.svg' | asset_url }}"
+                  alt="Capsules"
+                  class="w-24 h-24 flex-shrink-0"
+                  style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%) drop-shadow(1px 1px 1px rgba(255, 215, 0, 0.5));">
+                <div>
+                  <h3 style="color: #EEC048;" class="font-bold text-lg">{{ section.settings.instruction1_title }}</h3>
+                  <p class="text-base">{{ section.settings.instruction1_description }}</p>
+                </div>
+              </div>
+
+              <!-- When to take -->
+              <div class="flex gap-4 -mt-1 items-start">
+                <img
+                  src="{{ section.settings.instruction2_icon | default: 'reloj.svg' | asset_url }}"
+                  alt="Clock"
+                  class="w-24 h-24 flex-shrink-0"
+                  style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+                <div>
+                  <h3 style="color: #EEC048;" class="font-bold text-lg">{{ section.settings.instruction2_title }}</h3>
+                  <p class="text-base">{{ section.settings.instruction2_description }}</p>
+                </div>
+              </div>
+
+              <!-- What to take with -->
+              <div class="flex gap-4 mt-6 items-start">
+                <img
+                  src="{{ section.settings.instruction3_icon | default: 'vasoagua.svg' | asset_url }}"
+                  alt="Glass of water"
+                  class="w-24 h-24 flex-shrink-0"
+                  style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+                <div>
+                  <h3 style="color: #EEC048;" class="font-bold text-lg">{{ section.settings.instruction3_title }}</h3>
+                  <p class="text-base">{{ section.settings.instruction3_description }}</p>
+                </div>
+              </div>
+
+              <!-- Suggested usage time -->
+              <div class="flex gap-4 items-start">
+                <img
+                  src="{{ section.settings.instruction4_icon | default: 'calendario.svg' | asset_url }}"
+                  alt="Calendar"
+                  class="w-24 h-24 flex-shrink-0"
+                  style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+                <div>
+                  <h3 style="color: #EEC048;" class="font-bold text-lg">{{ section.settings.instruction4_title }}</h3>
+                  <p class="text-base">{{ section.settings.instruction4_description }}</p>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- CTA Button -->
+            <div class="mt-7">
+              <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center mx-auto
+                bg-[#EEC048]   pulse-subtle-yellow w-[22.11rem] h-20 text-center
+                rounded-2xl gap-x-6 hover:bg-[#E6C200] transition-colors">
+                <img
+                  src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+                  alt="Potencia"
+                  class="h-12">
+                <div>
+                  <p class="text-black font-black text-xl whitespace-nowrap">{{ section.settings.cta_main_text }}</p>
+                  <p class="text-sm text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+                </div>
+                <img
+                  src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+                  alt="Potencia"
+                  class="h-12">
+              </a>
+
+              <p class="text-sm text-center text-white/80 mt-4">
+                {{ section.settings.footer_line1 }}<br>
+                {{ section.settings.footer_line2 }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Nutrition Facts",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Images"
+      },
+      {
+        "type": "text",
+        "id": "background_image",
+        "label": "Background Image",
+        "default": "fondo-nutrition.png"
+      },
+      {
+        "type": "text",
+        "id": "bottle_image",
+        "label": "Bottle Image",
+        "default": "Frasco.png"
+      },
+      {
+        "type": "text",
+        "id": "facts_image",
+        "label": "Nutrition Facts Image",
+        "default": "Facts.png"
+      },
+      {
+        "type": "header",
+        "content": "Section 1: What it contains"
+      },
+      {
+        "type": "text",
+        "id": "section1_title",
+        "label": "Section 1 Title",
+        "default": "¿QUÉ CONTIENE?"
+      },
+      {
+        "type": "text",
+        "id": "section1_subtitle",
+        "label": "Section 1 Subtitle",
+        "default": "Paso a paso, úsalo correctamente."
+      },
+      {
+        "type": "header",
+        "content": "Section 2: How to take it"
+      },
+      {
+        "type": "text",
+        "id": "section2_title",
+        "label": "Section 2 Title",
+        "default": "¿CÓMO TOMARLO?"
+      },
+      {
+        "type": "text",
+        "id": "section2_subtitle",
+        "label": "Section 2 Subtitle",
+        "default": "Paso a paso, úsalo correctamente."
+      },
+      {
+        "type": "header",
+        "content": "Instruction 1: Recommended Dose"
+      },
+      {
+        "type": "text",
+        "id": "instruction1_icon",
+        "label": "Instruction 1 Icon",
+        "default": "capsulas.svg"
+      },
+      {
+        "type": "text",
+        "id": "instruction1_title",
+        "label": "Instruction 1 Title",
+        "default": "DOSIS RECOMENDADA"
+      },
+      {
+        "type": "text",
+        "id": "instruction1_description",
+        "label": "Instruction 1 Description",
+        "default": "Tomar 1 o máximo 2 cápsulas por día."
+      },
+      {
+        "type": "header",
+        "content": "Instruction 2: When to take"
+      },
+      {
+        "type": "text",
+        "id": "instruction2_icon",
+        "label": "Instruction 2 Icon",
+        "default": "reloj.svg"
+      },
+      {
+        "type": "text",
+        "id": "instruction2_title",
+        "label": "Instruction 2 Title",
+        "default": "CUÁNDO TOMARLO"
+      },
+      {
+        "type": "textarea",
+        "id": "instruction2_description",
+        "label": "Instruction 2 Description",
+        "default": "1 Hora antes de la actividad sexual o de el entrenamiento, y diariamente en cualquier momento para mejorar la salud prostática."
+      },
+      {
+        "type": "header",
+        "content": "Instruction 3: What to take with"
+      },
+      {
+        "type": "text",
+        "id": "instruction3_icon",
+        "label": "Instruction 3 Icon",
+        "default": "vasoagua.svg"
+      },
+      {
+        "type": "text",
+        "id": "instruction3_title",
+        "label": "Instruction 3 Title",
+        "default": "CON QUÉ TOMARLO"
+      },
+      {
+        "type": "text",
+        "id": "instruction3_description",
+        "label": "Instruction 3 Description",
+        "default": "De preferencia con un vaso de agua y/o jugo natural."
+      },
+      {
+        "type": "header",
+        "content": "Instruction 4: Suggested usage time"
+      },
+      {
+        "type": "text",
+        "id": "instruction4_icon",
+        "label": "Instruction 4 Icon",
+        "default": "calendario.svg"
+      },
+      {
+        "type": "text",
+        "id": "instruction4_title",
+        "label": "Instruction 4 Title",
+        "default": "TIEMPO DE USO SUGERIDO"
+      },
+      {
+        "type": "text",
+        "id": "instruction4_description",
+        "label": "Instruction 4 Description",
+        "default": "Para máximos resultados, úsalo de forma continua por un periodo de 30 días."
+      },
+      {
+        "type": "header",
+        "content": "CTA Button"
+      },
+      {
+        "type": "text",
+        "id": "cta_icon",
+        "label": "CTA Icon",
+        "default": "cart.svg"
+      },
+      {
+        "type": "text",
+        "id": "cta_main_text",
+        "label": "CTA Main Text",
+        "default": "EMPIEZA HOY"
+      },
+      {
+        "type": "text",
+        "id": "cta_sub_text",
+        "label": "CTA Sub Text",
+        "default": "(PAGALO AL RECIBIR)"
+      },
+      {
+        "type": "header",
+        "content": "Footer Text"
+      },
+      {
+        "type": "text",
+        "id": "footer_line1",
+        "label": "Footer Line 1",
+        "default": "(*) Paga en contraentrega"
+      },
+      {
+        "type": "text",
+        "id": "stars_background",
+        "label": "Stars Background Image",
+        "default": "stars.jpg"
+      },
+      {
+        "type": "text",
+        "id": "cta_url",
+        "label": "CTA Button URL",
+        
+      },
+      {
+        "type": "text",
+        "id": "footer_line2",
+        "label": "Footer Line 2",
+        "default": "(*) Págalo hasta en 12 cuotas"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Nutrition Facts"
+      }
+    ]
+  }
+{% endschema %}

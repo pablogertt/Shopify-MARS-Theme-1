@@ -1,0 +1,821 @@
+{% comment %}
+  Choose Your Pack section - Product bundles
+{% endcomment %}
+
+<section id="comprar" class="choose-pack relative bg-black text-white">
+
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden">
+      <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-elige-tu-pack.png' | asset_url }}"
+      alt="Background"
+      class="absolute inset-0 -mt-[9.83rem] h-[49.13rem] mx-auto object-cover">
+
+    <!-- Content -->
+    <div class="-mt-[1.47rem] relative z-10 flex flex-col px-4 py-8">
+
+      <!-- Title -->
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-black">
+          <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+          <span style="color: #EEC048;">{{ section.settings.title_line2 }}</span><br>
+          <span class="text-white">{{ section.settings.title_line3 }}</span>
+          <span style="color: #01ccf0;">
+            {{ section.settings.title_line4 }}</span>
+        </h2>
+      </div>
+
+      <!-- Packs Container -->
+      <div class="flex items-start justify-center mt-[12.60rem] gap-1 mb-8">
+
+        <!-- Pack 1: Levanta Muertos -->
+        <div class="flex flex-col flex-1 items-center justify-center -ml-4">
+
+          <h3 class="text-center text-[17px] font-black mb-4 leading-[0.9] scale-y-110">
+            <span class="text-white">{{ section.settings.pack1_label }}</span><br>
+            <span class="text-[#EEC048]">{{ section.settings.pack1_name_line1 }}<br>{{ section.settings.pack1_name_line2 }}</span>
+          </h3>
+
+          <!-- Product list -->
+          <div class="mb-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span style="color: #EEC048;">✓</span>
+              <div class="leading-[0.8]">
+                <span class="text-[12px] tracking-tighter font-extrabold whitespace-nowrap">{{ section.settings.pack1_item1_name }}</span><br>
+                <span class="text-[9px] opacity-80">{{ section.settings.pack1_item1_description }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span style="color: #EEC048;" class="text-xl">✓</span>
+              <div class="leading-[0.8]">
+                <span class="text-[12px] tracking-tighter font-extrabold whitespace-nowrap">{{ section.settings.pack1_item2_name }}</span><br>
+                <span class="text-[9px] opacity-80">{{ section.settings.pack1_item2_description }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pack 2: Macho Que Se Respeta -->
+        <div class="flex flex-col flex-1 items-center justify-center">
+
+          <h3 class="text-center text-[17px] font-black mb-4 leading-[0.9] scale-y-110">
+            <span class="text-white">{{ section.settings.pack2_label }}</span><br>
+            <span style="color: #01ccf0;">{{ section.settings.pack2_name_line1 }}<br>{{ section.settings.pack2_name_line2 }}</span>
+          </h3>
+
+          <!-- Product list -->
+          <div class="mb-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span style="color: #01ccf0;" class="text-xl">✓</span>
+              <div class="leading-[0.8]">
+                <span class="text-[12px] tracking-tighter font-extrabold whitespace-nowrap">{{ section.settings.pack2_item1_name }}</span><br>
+                <span class="text-[9px] opacity-80">{{ section.settings.pack2_item1_description }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span style="color: #01ccf0;" class="text-xl">✓</span>
+              <div class="leading-[0.8]">
+                <span class="text-[12px] tracking-tighter font-extrabold whitespace-nowrap">{{ section.settings.pack2_item2_name }}</span><br>
+                <span class="text-[9px] opacity-80">{{ section.settings.pack2_item2_description }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span style="color: #01ccf0;" class="text-xl">✓</span>
+              <div class="leading-[0.8]">
+                <span class="text-[12px] tracking-tighter font-extrabold whitespace-nowrap">{{ section.settings.pack2_item3_name }}</span><br>
+                <span class="text-[9px] opacity-80">{{ section.settings.pack2_item3_description }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Packs Container for Buy Buttons & Prices -->
+      <div class="flex items-start justify-center -mt-[1.47rem] gap-1 mb-8">
+
+        <!-- Pack 1: Levanta Muertos -->
+        <div class="flex flex-col flex-1 items-center justify-center -ml-4">
+
+          <!-- Price -->
+          <div class="text-center mb-4">
+            <p class="text-xl line-through opacity-60">{{ section.settings.pack1_original_price }}</p>
+            <p class="text-4xl font-black" style="color: #EEC048;">{{ section.settings.pack1_price_main }}<span class="text-2xl">{{ section.settings.pack1_price_decimal }}</span>
+            </p>
+          </div>
+
+          <!-- Cart Button -->
+          <button id="pack2-cart-mobile" class="p-1.5  mb-2 pulse-subtle-yellow bg-[#EEC048] rounded-xl w-[10.27rem]
+          flex gap-1">
+            <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-8 mx-auto">
+            <div class="flex flex-col text-black w-full -space-y-1 items-start">
+              <p class="ml-3 line-clamp-1 font-bold font-condensed text-[1.3rem]">COMPRAR</p>
+              <p class="line-clamp-1 font-medium text-[0.6rem]">(YAPE | PLIN | TARJETA)</p>
+            </div>
+          </button>
+
+          <!-- Buy Buttons -->
+          <div class="space-y-2 mb-2 hidden">
+            <!-- COD Button -->
+            <button id="pack2-cod-mobile" class="p-1.5  pulse-subtle-yellow bg-[#EEC048] rounded-xl w-[10.27rem]
+          flex gap-1">
+              <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-8 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed">CONTRA ENTREGA</p>
+                <p class="line-clamp-1 font-medium text-[0.6rem]">(YAPE | PLIN | TARJETA)</p>
+              </div>
+            </button>
+            <!-- CC/DC Button -->
+            <button id="pack2-cc-mobile" class="p-1.5  pulse-subtle-yellow bg-[#EEC048] rounded-xl w-[10.27rem]
+          flex gap-1">
+              <img src="{{ section.settings.card_icon | default: 'tarjeta.svg' | asset_url }}" class="w-8 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed">AHORA MISMO</p>
+                <p class="line-clamp-1 font-medium text-[0.6rem]">(+5 MEDIOS DE PAGO)</p>
+              </div>
+            </button>
+          </div>
+
+
+          <!-- Stars -->
+          <img
+            src="{{ section.settings.pack1_stars_image | default: 'PLM-ESTRELLAS.svg' | asset_url }}"
+            alt="5 stars"
+            class="w-32 mx-auto">
+        </div>
+
+        <!-- Pack 2: Macho Que Se Respeta -->
+        <div class="flex flex-col flex-1 items-center justify-center">
+
+          <!-- Price -->
+          <div class="text-center mb-4">
+            <p class="text-xl line-through opacity-60">{{ section.settings.pack2_original_price }}</p>
+            <p class="text-4xl font-black" style="color: #01ccf0;">{{ section.settings.pack2_price_main }}<span class="text-2xl">{{ section.settings.pack2_price_decimal }}</span>
+            </p>
+          </div>
+
+
+          <!-- Cart Button -->
+          <button id="pack1-cart-mobile" class="p-1.5 mb-2 pulse-subtle-blue bg-[#01ccf0] rounded-xl w-[10.27rem]
+          flex gap-1">
+            <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-8 mx-auto">
+            <div class="flex flex-col text-black w-full -space-y-1 items-start">
+              <p class="ml-3 line-clamp-1 font-bold font-condensed text-[1.3rem]">COMPRAR</p>
+              <p class="line-clamp-1 font-medium text-[0.6rem]">(YAPE | PLIN | TARJETA)</p>
+            </div>
+          </button>
+
+          <!-- Buy Buttons -->
+          <div class="space-y-2 mb-2 hidden ">
+            <!-- COD Button -->
+            <button id="pack1-cod-mobile" class="p-1.5 pulse-subtle-blue bg-[#01ccf0] rounded-xl w-[10.27rem]
+          flex gap-1">
+              <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-8 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed">CONTRA ENTREGA</p>
+                <p class="line-clamp-1 font-medium text-[0.6rem]">(YAPE | PLIN | TARJETA)</p>
+              </div>
+            </button>
+            <!-- CC/DC Button -->
+            <button id="pack1-cc-mobile" class="p-1.5 pulse-subtle-blue bg-[#01ccf0] rounded-xl w-[10.27rem]
+          flex gap-1">
+              <img src="{{ section.settings.card_icon | default: 'tarjeta.svg' | asset_url }}" class="w-8 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed">AHORA MISMO</p>
+                <p class="line-clamp-1 font-medium text-[0.6rem]">(+5 MEDIOS DE PAGO)</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Stars -->
+          <img
+            src="{{ section.settings.pack2_stars_image | default: 'PMQSR-ESTRELLAS.svg' | asset_url }}"
+            alt="5 stars"
+            class="w-32 mx-auto">
+        </div>
+      </div>
+
+      <!-- Guarantee Seals -->
+      <div class="mt-auto">
+        <img
+          src="{{ section.settings.guarantee_seals_image | default: 'sellos-de-garantia.png' | asset_url }}"
+          alt="Guarantee seals"
+          class="w-[12.28rem] max-w-sm mx-auto mb-4">
+
+        <p class="text-xs font-thin text-center text-white/80">
+          {{ section.settings.footer_line1 }}<br>
+          {{ section.settings.footer_line2 }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-gray-500 text-xs">
+      <p class="mb-1">{{ settings.copyright_text }}</p>
+      <p class="text-xs">
+        {{ settings.business_name }}<br>
+        {{ settings.business_ruc }}
+      </p>
+    </div>
+
+
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block">
+      <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-elige-tu-pack.png' | asset_url }}"
+      alt="Background"
+      class="absolute inset-0 -mt-[34.39rem] h-[137.55rem] mx-auto object-cover">
+
+    {% comment %} <div class="fixed -left-[99999px] opacity-0 -top-[99999px] z-[-1]">
+                  <span id="es-form-hook"></span>
+            </div> {% endcomment %}
+
+    <!-- Top edge fade -->
+    <div class="absolute inset-0 h-[1000px] bg-gradient-to-b from-black from-1% to-transparent to-10% z-20"></div>
+
+
+    <!-- Content -->
+    <div class="mt-0 relative z-10 flex flex-col max-w-6xl mx-auto px-8 py-20">
+
+      <!-- Title -->
+      <div class="text-center -mt-12">
+        <h2 class="text-7xl font-condensed">
+          <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+          <span style="color: #EEC048;">{{ section.settings.title_line2 }}</span><br>
+          <span class="text-white">{{ section.settings.title_line3 }}</span>
+          <span style="color: #01ccf0;">
+            {{ section.settings.title_line4 }}</span>
+        </h2>
+      </div>
+
+      <!-- Packs Container -->
+      <div class="flex items-start justify-center mt-[39.30rem] gap-40 mb-12">
+
+        <!-- Pack 1: Levanta Muertos -->
+        <div class="flex flex-col flex-1 items-center justify-center ml-0 max-w-sm">
+
+          <h3 class="text-center text-5xl font-condensed mb-12 leading-[2.5rem]">
+            <span class="text-white">{{ section.settings.pack1_label }}</span><br>
+            <span style="color: #EEC048;">{{ section.settings.pack1_name_line1 }}<br>{{ section.settings.pack1_name_line2 }}</span>
+          </h3>
+
+          <!-- Product list -->
+          <div class="mb-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <img src="{{section.settings.check_yellow_icon | default: 'choose-check-yellow.svg' | asset_url }}" class="w-6">
+              <div class="">
+                <span class="text-xl tracking-normal font-extrabold whitespace-nowrap">{{ section.settings.pack1_item1_name }}</span><br>
+                <span class="text-sm opacity-80">{{ section.settings.pack1_item1_description }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <img src="{{section.settings.check_yellow_icon | default: 'choose-check-yellow.svg' | asset_url }}" class="w-6">
+              <div class="leading-normal">
+                <span class="text-xl tracking-normal font-extrabold whitespace-nowrap">{{ section.settings.pack1_item2_name }}</span><br>
+                <span class="text-sm opacity-80">{{ section.settings.pack1_item2_description }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pack 2: Macho Que Se Respeta -->
+        <div class="flex flex-col flex-1 items-center justify-center max-w-sm">
+
+          <h3 class="text-center text-5xl font-condensed mb-12 leading-[2.6rem]">
+            <span class="text-white">{{ section.settings.pack2_label }}</span><br>
+            <span style="color: #01ccf0;">{{ section.settings.pack2_name_line1 }}<br>{{ section.settings.pack2_name_line2 }}</span>
+          </h3>
+
+          <!-- Product list -->
+          <div class="mb-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <img src="{{ section.settings.check_blue_icon | default: 'choose-check-blue.svg' | asset_url }}" class="w-6">
+              <div class="leading-normal">
+                <span class="text-xl tracking-normal font-extrabold whitespace-nowrap">{{ section.settings.pack2_item1_name }}</span><br>
+                <span class="text-sm opacity-80">{{ section.settings.pack2_item1_description }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <img src="{{ section.settings.check_blue_icon | default: 'choose-check-blue.svg' | asset_url }}" class="w-6">
+              <div class="leading-normal">
+                <span class="text-xl tracking-normal font-extrabold whitespace-nowrap">{{ section.settings.pack2_item2_name }}</span><br>
+                <span class="text-sm opacity-80">{{ section.settings.pack2_item2_description }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <img src="{{ section.settings.check_blue_icon | default: 'choose-check-blue.svg' | asset_url }}" class="w-6">
+              <div class="leading-normal">
+                <span class="text-xl tracking-normal font-extrabold whitespace-nowrap">{{ section.settings.pack2_item3_name }}</span><br>
+                <span class="text-sm opacity-80">{{ section.settings.pack2_item3_description }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Packs Container for Buy Buttons & Prices -->
+      <div class="flex items-start justify-center mt-0 gap-40 mb-64">
+
+        <!-- Pack 1: Levanta Muertos -->
+        <div class="flex flex-col flex-1 items-center justify-center -ml-4 max-w-sm">
+
+          <!-- Price -->
+          <div class="text-center mb-6">
+            <p class="text-4xl font-extralight line-through opacity-">{{ section.settings.pack1_original_price }}</p>
+            <p class="text-6xl font-condensed" style="color: #EEC048;">{{ section.settings.pack1_price_main }}<span class="text-3xl">{{ section.settings.pack1_price_decimal }}</span>
+            </p>
+          </div>
+
+
+          <!-- Cart Button -->
+          <button id="pack1-cart-desktop" class="p-2.5 bg-[#EEC048] pulse-subtle-yellow rounded-xl w-[14.5rem]
+          flex  mb-2 gap-1">
+            <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-16 mx-auto">
+            <div class="flex flex-col text-black w-full -space-y-1 items-start">
+              <p class="ml-5 line-clamp-1 font-bold font-condensed text-[1.35rem]">COMPRAR</p>
+              <p class="line-clamp-1 font-medium text-[0.78rem]">(YAPE | PLIN | TARJETA)</p>
+            </div>
+          </button>
+
+          <!-- Buy Buttons -->
+          <div class="space-y-2 mb-2 hidden">
+            <!-- COD Button -->
+            <button id="pack1-cod-desktop" class="p-2.5 bg-[#EEC048] pulse-subtle-yellow rounded-xl w-[14.5rem]
+                   flex gap-1">
+              <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-16 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">CONTRA ENTREGA</p>
+                <p class="line-clamp-1 font-medium text-[0.78rem]">(YAPE | PLIN | TARJETA)</p>
+              </div>
+            </button>
+            <!-- CC/DC Button -->
+            <button id="pack1-cc-desktop" class="p-2.5 bg-[#EEC048] pulse-subtle-yellow rounded-xl w-[14.5rem]
+                    flex gap-1.5">
+              <img src="{{ section.settings.card_icon | default: 'tarjeta.svg' | asset_url }}" class="w-16 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">AHORA MISMO</p>
+                <p class="line-clamp-1 font-medium text-[0.78rem]">(+5 MEDIOS DE PAGO)</p>
+              </div>
+            </button>
+          </div>
+
+
+          <!-- Stars -->
+          <img
+            src="{{ section.settings.pack1_stars_image | default: 'PLM-ESTRELLAS.svg' | asset_url }}"
+            alt="5 stars"
+            class="w-40 mx-auto">
+        </div>
+
+        <!-- Pack 2: Macho Que Se Respeta -->
+        <div class="flex flex-col flex-1 items-center justify-center max-w-sm">
+
+          <!-- Price -->
+          <div class="text-center mb-6">
+            <p class="text-4xl font-extralight line-through opacity-">{{ section.settings.pack2_original_price }}</p>
+            <p class="text-6xl font-condensed" style="color: #01ccf0;">{{ section.settings.pack2_price_main }}<span class="text-3xl">{{ section.settings.pack2_price_decimal }}</span>
+            </p>
+          </div>
+
+
+          <!-- Cart Button -->
+          <button id="pack2-cart-desktop" class="p-2.5 bg-[#01ccf0] rounded-xl w-[14.5rem]
+                   flex mb-2 gap-1 pulse-subtle-blue">
+            <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-16 mx-auto">
+            <div class="flex flex-col text-black w-full -space-y-1 items-start">
+              <p class="ml-5 line-clamp-1 font-bold font-condensed text-[1.35rem]">COMPRAR</p>
+              <p class="line-clamp-1 font-medium text-[0.78rem]">(YAPE | PLIN | TARJETA)</p>
+            </div>
+          </button>
+
+          <!-- Buy Buttons -->
+          <div class="hidden space-y-2 mb-2">
+            <!-- COD Button -->
+            <button id="pack2-cod-desktop" class="p-2.5 bg-[#01ccf0] rounded-xl w-[14.5rem]
+                   flex gap-1 pulse-subtle-blue">
+              <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url }}" class="w-16 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">CONTRA ENTREGA</p>
+                <p class="line-clamp-1 font-medium text-[0.78rem]">(YAPE | PLIN | TARJETA)</p>
+              </div>
+            </button>
+
+            <!-- CC/DC Button -->
+            <button id="pack2-cc-desktop" class="p-2.5 bg-[#01ccf0] pulse-subtle-blue rounded-xl w-[14.5rem]
+                    flex gap-1.5">
+              <img src="{{ section.settings.card_icon | default: 'tarjeta.svg' | asset_url }}" class="w-16 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">AHORA MISMO</p>
+                <p class="line-clamp-1 font-medium text-[0.78rem]">(+5 MEDIOS DE PAGO)</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Stars -->
+          <img
+            src="{{ section.settings.pack2_stars_image | default: 'PMQSR-ESTRELLAS.svg' | asset_url }}"
+            alt="5 stars"
+            class="w-40 mx-auto">
+        </div>
+      </div>
+
+      <!-- Guarantee Seals -->
+      <div class="-mt-40">
+        <img
+          src="{{ section.settings.guarantee_seals_image | default: 'sellos-de-garantia.png' | asset_url }}"
+          alt="Guarantee seals"
+          class="w-[24rem] mx-auto">
+
+        <p class="text-sm font-thin text-center text-white/80">
+          {{ section.settings.footer_line1 }}<br>
+          {{ section.settings.footer_line2 }}
+        </p>
+      </div>
+    </div>
+
+
+    <!-- Footer -->
+    <div class="text-center text-gray-500 text-xs -mt-1 mb-8">
+      <p class="mb-2">{{ settings.copyright_text }}</p>
+      <p class="">
+        {{ settings.business_name }}<br>
+        {{ settings.business_ruc }}
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+  // Replace these with your actual Shopify product variant IDs
+  // const PACK1_VARIANT_ID = '47021298811047';
+  // const PACK2_VARIANT_ID = '47084361842855';
+  const PACK1_VARIANT_ID = '{{ section.settings.pack1_variant_id }}';
+  const PACK2_VARIANT_ID = '{{ section.settings.pack2_variant_id }}';
+
+  // Object.assign(document.getElementById('es-popup-button').style, {position: 'absolute', left: '-9999px'});
+  // setTimeout(() => {
+  //   console.log("Going to hide the real cod button");
+    
+  // }, 2000);
+
+  // Credit Card buttons - Add to cart and go to checkout
+  function handleGoToCart(variantId) {
+    console.log("Handling credit card variant", variantId);
+    
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        items: [{
+          id: variantId,
+          quantity: 1
+        }]
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      window.location.href =  '{{ section.settings.cart_url }}';
+    });
+  }
+
+  function handleCreditCard(variantId) {
+    console.log("Handling credit card variant", variantId);
+    
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        items: [{
+          id: variantId,
+          quantity: 1
+        }]
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      window.location.href = '{{ section.settings.checkout_url }}';
+    });
+  }
+  
+  // COD buttons - EasySell COD
+  function handleCOD(variantId) {
+    console.log("Handling COD");
+    
+    const esButton = document.querySelector('.es-button-title');
+      if (esButton) {
+        esButton.click();
+      } else {
+        console.log('EasySell button not found');
+      }
+  }
+  
+  // Add click handlers
+  document.getElementById('pack1-cc-mobile')?.addEventListener('click', () => handleCreditCard(PACK1_VARIANT_ID));
+  document.getElementById('pack2-cc-mobile')?.addEventListener('click', () => handleCreditCard(PACK2_VARIANT_ID));
+  document.getElementById('pack1-cod-mobile')?.addEventListener('click', () => handleCOD(PACK1_VARIANT_ID));
+  document.getElementById('pack2-cod-mobile')?.addEventListener('click', () => handleCOD(PACK2_VARIANT_ID));
+
+  document.getElementById('pack1-cart-mobile')?.addEventListener('click', () => handleGoToCart(PACK1_VARIANT_ID));
+  document.getElementById('pack2-cart-mobile')?.addEventListener('click', () => handleGoToCart(PACK2_VARIANT_ID));
+  
+  // Desktop versions
+  document.getElementById('pack1-cc-desktop')?.addEventListener('click', () => handleCreditCard(PACK1_VARIANT_ID));
+  document.getElementById('pack2-cc-desktop')?.addEventListener('click', () => handleCreditCard(PACK2_VARIANT_ID));
+  document.getElementById('pack1-cod-desktop')?.addEventListener('click', () => handleCOD(PACK1_VARIANT_ID));
+  document.getElementById('pack2-cod-desktop')?.addEventListener('click', () => handleCOD(PACK2_VARIANT_ID));
+  
+  document.getElementById('pack1-cart-desktop')?.addEventListener('click', () => handleGoToCart(PACK1_VARIANT_ID));
+  document.getElementById('pack2-cart-desktop')?.addEventListener('click', () => handleGoToCart(PACK2_VARIANT_ID));
+  
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Choose Your Pack",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Images"
+      },
+      {
+        "type": "text",
+        "id": "background_image",
+        "label": "Background Image",
+        "default": "fondo-elige-tu-pack.png"
+      },
+      {
+        "type": "text",
+        "id": "pack1_variant_id",
+        "label": "Pack 1 Variant ID",
+        "default": "47021298811047",
+        "info": "Product variant ID for Pack 1"
+      },
+      {
+        "type": "text",
+        "id": "pack2_variant_id",
+        "label": "Pack 2 Variant ID",
+        "default": "47084361842855",
+        "info": "Product variant ID for Pack 2"
+      },
+      {
+        "type": "text",
+        "id": "cod_icon",
+        "label": "COD Button Icon",
+        "default": "contraentrega.svg"
+      },
+      {
+        "type": "text",
+        "id": "card_icon",
+        "label": "Card Button Icon",
+        "default": "tarjeta.svg"
+      },
+      {
+        "type": "text",
+        "id": "cart_url",
+        "label": "Cart Page URL",
+        "default": "/cart"
+      },
+      {
+        "type": "text",
+        "id": "checkout_url",
+        "label": "Checkout Page URL",
+        "default": "/checkout"
+      },
+      {
+        "type": "text",
+        "id": "check_yellow_icon",
+        "label": "Yellow Check Icon",
+        "default": "choose-check-yellow.svg"
+      },
+      {
+        "type": "text",
+        "id": "check_blue_icon",
+        "label": "Blue Check Icon",
+        "default": "choose-check-blue.svg"
+      },
+      {
+        "type": "text",
+        "id": "guarantee_seals_image",
+        "label": "Guarantee Seals Image",
+        "default": "sellos-de-garantia.png"
+      },
+      {
+        "type": "header",
+        "content": "Title"
+      },
+      {
+        "type": "text",
+        "id": "title_line1",
+        "label": "Title Line 1",
+        "default": "ELIGE TU PACK"
+      },
+      {
+        "type": "text",
+        "id": "title_line2",
+        "label": "Title Line 2 (Yellow)",
+        "default": "Y POTENCIA"
+      },
+      {
+        "type": "text",
+        "id": "title_line3",
+        "label": "Title Line 3",
+        "default": "TU"
+      },
+      {
+        "type": "text",
+        "id": "title_line4",
+        "label": "Title Line 4 (Blue)",
+        "default": "MASCULINIDAD"
+      },
+      {
+        "type": "header",
+        "content": "Pack 1 - Levanta Muertos"
+      },
+      {
+        "type": "text",
+        "id": "pack1_label",
+        "label": "Pack 1 Label",
+        "default": "PACK"
+      },
+      {
+        "type": "text",
+        "id": "pack1_name_line1",
+        "label": "Pack 1 Name Line 1",
+        "default": "LEVANTA"
+      },
+      {
+        "type": "text",
+        "id": "pack1_name_line2",
+        "label": "Pack 1 Name Line 2",
+        "default": "MUERTOS"
+      },
+      {
+        "type": "text",
+        "id": "pack1_item1_name",
+        "label": "Pack 1 Item 1 Name",
+        "default": "1 FRASCO DE MARS"
+      },
+      {
+        "type": "text",
+        "id": "pack1_item1_description",
+        "label": "Pack 1 Item 1 Description",
+        "default": "(30 CÁPSULAS)"
+      },
+      {
+        "type": "text",
+        "id": "pack1_item2_name",
+        "label": "Pack 1 Item 2 Name",
+        "default": "1 CAFÉ TONGKAT ALI"
+      },
+      {
+        "type": "text",
+        "id": "pack1_item2_description",
+        "label": "Pack 1 Item 2 Description",
+        "default": "(SACHET POTENCIADOR)"
+      },
+      {
+        "type": "text",
+        "id": "pack1_original_price",
+        "label": "Pack 1 Original Price",
+        "default": "S/ 319.90"
+      },
+      {
+        "type": "text",
+        "id": "pack1_price_main",
+        "label": "Pack 1 Price Main",
+        "default": "S/ 299"
+      },
+      {
+        "type": "text",
+        "id": "pack1_price_decimal",
+        "label": "Pack 1 Price Decimal",
+        "default": ".90"
+      },
+      {
+        "type": "text",
+        "id": "pack1_stars_image",
+        "label": "Pack 1 Stars Image",
+        "default": "PLM-ESTRELLAS.svg"
+      },
+      {
+        "type": "header",
+        "content": "Pack 2 - Macho Que Se Respeta"
+      },
+      {
+        "type": "text",
+        "id": "pack2_label",
+        "label": "Pack 2 Label",
+        "default": "PACK"
+      },
+      {
+        "type": "text",
+        "id": "pack2_name_line1",
+        "label": "Pack 2 Name Line 1",
+        "default": "MACHO QUE"
+      },
+      {
+        "type": "text",
+        "id": "pack2_name_line2",
+        "label": "Pack 2 Name Line 2",
+        "default": "SE RESPETA"
+      },
+      {
+        "type": "text",
+        "id": "pack2_item1_name",
+        "label": "Pack 2 Item 1 Name",
+        "default": "2 FRASCOS DE MARS"
+      },
+      {
+        "type": "text",
+        "id": "pack2_item1_description",
+        "label": "Pack 2 Item 1 Description",
+        "default": "(30 CÁPSULAS C/U)"
+      },
+      {
+        "type": "text",
+        "id": "pack2_item2_name",
+        "label": "Pack 2 Item 2 Name",
+        "default": "1 CAFÉ TONGKAT ALI"
+      },
+      {
+        "type": "text",
+        "id": "pack2_item2_description",
+        "label": "Pack 2 Item 2 Description",
+        "default": "(SACHET POTENCIADOR)"
+      },
+      {
+        "type": "text",
+        "id": "pack2_item3_name",
+        "label": "Pack 2 Item 3 Name",
+        "default": "1 ORANGE GENIUS"
+      },
+      {
+        "type": "text",
+        "id": "pack2_item3_description",
+        "label": "Pack 2 Item 3 Description",
+        "default": "(SACHET ENERGÍA A TOPE)"
+      },
+      {
+        "type": "text",
+        "id": "pack2_original_price",
+        "label": "Pack 2 Original Price",
+        "default": "S/ 639.90"
+      },
+      {
+        "type": "text",
+        "id": "pack2_price_main",
+        "label": "Pack 2 Price Main",
+        "default": "S/ 599"
+      },
+      {
+        "type": "text",
+        "id": "pack2_price_decimal",
+        "label": "Pack 2 Price Decimal",
+        "default": ".90"
+      },
+      {
+        "type": "text",
+        "id": "pack2_stars_image",
+        "label": "Pack 2 Stars Image",
+        "default": "PMQSR-ESTRELLAS.svg"
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "text",
+        "id": "footer_line1",
+        "label": "Footer Line 1",
+        "default": "(*) Paga en contraentrega"
+      },
+      {
+        "type": "text",
+        "id": "footer_line2",
+        "label": "Footer Line 2",
+        "default": "(*) Págalo hasta en 12 cuotas"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Choose Your Pack"
+      }
+    ]
+  }
+{% endschema %}

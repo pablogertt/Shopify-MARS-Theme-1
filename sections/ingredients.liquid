@@ -1,0 +1,487 @@
+{% comment %}
+  Ingredients section - What it contains and why it works
+{% endcomment %}
+
+<section id="ingredients" class="mt-[5.89rem] ingredients relative bg-black text-white
+md:mt-0">
+
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden">
+
+
+      <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'que-tiene-fondo.png' | asset_url }}"
+      alt="Background"
+      style="clip-path: polygon(0 20%, 100% 20%, 100% 100%, 0 100%);"
+      class="absolute -mt-[8.84rem] h-[49.13rem] w-full object-cover mx-auto">
+
+    <!-- Dark overlay gradient -->
+    <div class="hidden absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/90
+              md:flex">
+      </div>
+
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col px-4 py-8
+        md:max-w-6xl md:mx-auto md:px-8 md:py-20 ">
+
+      <!-- Title -->
+      <div class="text-center font-condensed -mt-[7rem] h-32 ">
+        <h1>asdadsad</h1>
+        <h2 class="text-[2.37rem] mt-20 leading-[0.9] font-black">
+          <span class=" whitespace-nowrap">
+            <span class="text-[#efc049]">{{ section.settings.title_part1 }}</span>
+            <span class="text-white">
+              {{ section.settings.title_part2 }}
+            </span>
+            <span class="text-white">{{ section.settings.title_part3 }}</span><br>
+          </span>
+          <span class="text-[#efc049]">{{ section.settings.title_part4 }}</span>
+        </h2>
+      </div>
+
+      <!-- Ingredients list -->
+      <div class="mt-[22.11rem] flex flex-col space-y-1 mb-8 scale-90
+          md:mt-[9.83rem] md:space-y-6 md:scale-100 md:max-w-4xl md:mx-auto">
+        <!-- Maca Negra -->
+        <div class="flex gap-2.5
+            md:gap-6">
+          <img
+            src="{{ section.settings.ingredient1_icon | default: 'ingrediente-macanegra.svg' | asset_url }}"
+            alt="{{ section.settings.ingredient1_name }}"
+            class="w-16 h-16 flex-shrink-0
+                md:w-24 md:h-24"
+            style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+          <div>
+            <h3 class="font-bold text-[#EEC048] text-[15px] tracking-tighter
+                md:text-xl md:tracking-normal">
+              {{ section.settings.ingredient1_name }}</h3>
+            <p class="text-[10px] italic font-medium leading-relaxed
+                md:text-base md:leading-relaxed md:bg-[#EEC048] md:rounded-2xl md:p-3 md:text-black">
+              {{ section.settings.ingredient1_description }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Horny Goat Weed -->
+        <div class="flex gap-2.5
+            md:gap-6">
+          <img
+            src="{{ section.settings.ingredient2_icon | default: 'ingrediente-hornygoatweed.svg' | asset_url }}"
+            alt="{{ section.settings.ingredient2_name }}"
+            class="w-16 h-16 flex-shrink-0
+                md:w-24 md:h-24"
+            style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+          <div>
+            <h3 class="font-bold text-[#EEC048] text-[15px] tracking-tighter
+                md:text-xl md:tracking-normal">
+              {{ section.settings.ingredient2_name }}</h3>
+            <p class="text-[10px] italic font-medium leading-relaxed
+                md:text-base md:leading-relaxed md:bg-[#EEC048] md:rounded-2xl md:p-3 md:text-black">
+              {{ section.settings.ingredient2_description }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Tongkat Ali -->
+        <div class="flex gap-2.5
+            md:gap-6">
+          <img
+            src="{{ section.settings.ingredient3_icon | default: 'ingrediente-tongkatali.svg' | asset_url }}"
+            alt="{{ section.settings.ingredient3_name }}"
+            class="w-16 h-16 flex-shrink-0
+                md:w-24 md:h-24"
+            style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+          <div>
+            <h3 class="font-bold text-[#EEC048] text-[15px] tracking-tighter
+                md:text-xl md:tracking-normal">
+              {{ section.settings.ingredient3_name }}</h3>
+            <p class="text-[10px] italic font-medium leading-relaxed
+                md:text-base md:leading-relaxed md:bg-[#EEC048] md:rounded-2xl md:p-3 md:text-black">
+              {{ section.settings.ingredient3_description }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Zinc -->
+        <div class="flex gap-2.5
+            md:gap-6">
+          <img
+            src="{{ section.settings.ingredient4_icon | default: 'zinc.svg' | asset_url }}"
+            alt="{{ section.settings.ingredient4_name }}"
+            class="w-16 h-16 flex-shrink-0
+                md:w-24 md:h-24"
+            style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+          <div>
+            <h3 class="font-bold text-[#EEC048] text-[15px] tracking-tighter
+                md:text-xl md:tracking-normal">
+              {{ section.settings.ingredient4_name }}</h3>
+            <p class="text-[10px] italic font-medium leading-relaxed
+                md:text-base md:leading-relaxed md:bg-[#EEC048] md:rounded-2xl md:p-3 md:text-black">
+              {{ section.settings.ingredient4_description }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warning box -->
+      <div class="mt-auto
+          md:mt-16">
+        <div class="border-2 border-dashed border-red-600 
+            rounded-lg px-2 pr-4 mx-auto scale-[0.8] -mt-8
+            bg-black/70
+              w-max
+              md:scale-100 md:mt-0 md:px-4 md:pr-6 md:border-4 md:rounded-xl">
+          <div class="flex justify-center items-center 1bg-white">
+            <img
+              src="{{ section.settings.warning_icon | default: 'advertencia.svg' | asset_url }}"
+              alt="Warning"
+              class="w-20 h-20 flex-shrink-0 -ml-4
+                  md:w-28 md:h-28 md:-ml-6">
+            <div>
+              <p class="text-red-600 font-bold text-sm
+                  md:text-lg">
+                {{ section.settings.warning_line1 }}</p>
+              <p class="text-white font-bold text-sm
+                  md:text-lg">
+                {{ section.settings.warning_line2 }}</p>
+              <p class="text-white font-bold text-sm
+                  md:text-lg">
+                {{ section.settings.warning_line3 }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block relative min-h-[1080px] mt-12">
+
+    <!-- Background image -->
+    <img
+      src="{{ section.settings.desktop_background | default: 'fondo-quetiene-16x9.jpg' | asset_url }}"
+      alt="Background"
+      class="absolute z-10 
+      1[@media(max-width:70rem)]:hidden
+       inset-0 mx-auto h-[1080px] object-cover">
+   <!-- Top edge fade -->
+   <div class="absolute inset-0 h-[1000px] bg-gradient-to-b from-black from-5% to-transparent to-25% z-10"></div>
+  
+
+    <!-- CONTENT -->
+    <div class="relative z-20 flex flex-col justify-center items-center">
+
+      <!-- TITLE -->
+      <div class="mt-3">
+        <h2 class="text-7xl text-center leading-[0.9] font-condensed">
+          <span class=" whitespace-normal">
+            <span class="text-[#efc049]">{{ section.settings.title_part1 }}</span>
+            <span class="text-white">
+              {{ section.settings.title_part2 }}
+            </span>
+            <span class="text-white"></span><br>
+          </span>
+          <span class="text-white">{{ section.settings.title_part3 }}</span>
+          <span class="text-[#efc049]">{{ section.settings.title_part4 }}</span>
+        </h2>
+      </div>
+
+      <!-- CENTRAL GRID -->
+      <div class="flex justify-center  space-x-[40rem]
+      1mx-4
+      px-12 h-full bg-w1hite py-4 w-full">
+
+        <!-- PART 1 -->
+        <div class="flex space-y-64 flex-col bg-blu1e-400">
+
+          <!-- Maca Negra -->
+          <div class="flex flex-col items-end text-end">
+            <img
+              src="{{ section.settings.ingredient1_icon | default: 'ingrediente-macanegra.svg' | asset_url }}"
+              alt="{{ section.settings.ingredient1_name }}"
+              class="w-32 h-32 flex-shrink-0"
+              style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+            <div>
+              <h3 class="font-bold text-[#EEC048] text-xl tracking-tighter">
+                {{ section.settings.ingredient1_name }}</h3>
+              <p class="text-base italic font-medium leading-relaxed w-96 w-96">
+                {{ section.settings.ingredient1_description }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Zinc -->
+          <div class="flex flex-col items-end text-end">
+            <img
+              src="{{ section.settings.ingredient4_icon | default: 'zinc.svg' | asset_url }}"
+              alt="{{ section.settings.ingredient4_name }}"
+              class="w-32 h-32 flex-shrink-0"
+              style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+            <div>
+              <h3 class="font-bold text-[#EEC048] text-xl tracking-normal">
+                {{ section.settings.ingredient4_name }}</h3>
+              <p class="text-base italic font-medium leading-relaxed w-96">
+                {{ section.settings.ingredient4_description }}
+              </p>
+            </div>
+          </div>
+
+
+        </div>
+
+        <!-- PART 2 -->
+        <div class="flex space-y-64 flex-col bg-ora1nge-400">
+         
+            <!-- Horny Goat Weed -->
+            <div class="flex flex-col">
+              <img
+                src="{{ section.settings.ingredient2_icon | default: 'ingrediente-hornygoatweed.svg' | asset_url }}"
+                alt="{{ section.settings.ingredient2_name }}"
+                class="w-32 h-32 flex-shrink-0"
+              style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+              <div>
+                <h3 class="font-bold text-[#EEC048] text-xl tracking-normal">
+                  {{ section.settings.ingredient2_name }}</h3>
+                  <p class="text-base italic font-medium leading-relaxed w-96">
+                  {{ section.settings.ingredient2_description }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Tongkat Ali -->
+            <div class="flex flex-col">
+              <img
+                src="{{ section.settings.ingredient3_icon | default: 'ingrediente-tongkatali.svg' | asset_url }}"
+                alt="{{ section.settings.ingredient3_name }}"
+                class="w-32 h-32 flex-shrink-0"
+                style="filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(547%) hue-rotate(357deg) brightness(103%) contrast(104%);">
+              <div>
+                <h3 class="font-bold text-[#EEC048] text-xl tracking-normal">
+                  {{ section.settings.ingredient3_name }}</h3>
+                  <p class="text-base italic font-medium leading-relaxed w-96">
+                  {{ section.settings.ingredient3_description }}
+                </p>
+              </div>
+            </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRECAUTION -->
+          <!-- Warning box -->
+          <div class="
+      [@media(max-width:70rem)]:mt-0
+      [@media(max-width:88rem)]:mt-0
+        [@media(max-width:896px)]:mt-[30rem]
+          -mt-32 mb-20">
+              <div class="border-dashed border-red-600 
+              mx-auto bg-black/70 w-max
+              scale-100 px-4 pr-6 border-4 rounded-xl">
+                <div class="flex justify-center items-center 1bg-white">
+                  <img
+                    src="{{ section.settings.warning_icon | default: 'advertencia.svg' | asset_url }}"
+                    alt="Warning"
+                    class="w-20 h-20 flex-shrink-0 -ml-4
+                md:w-28 md:h-28 md:-ml-6">
+                  <div>
+                    <p class="text-red-600 font-bold text-sm
+                md:text-lg">
+                      {{ section.settings.warning_line1 }}</p>
+                    <p class="text-white font-bold text-sm
+                md:text-lg">
+                      {{ section.settings.warning_line2 }}</p>
+                    <p class="text-white font-bold text-sm
+                md:text-lg">
+                      {{ section.settings.warning_line3 }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+{% schema %}
+  {
+    "name": "Ingredients",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Background"
+      },
+      {
+        "type": "text",
+        "id": "background_image",
+        "label": "Background Image",
+        "default": "que-tiene-fondo.png"
+      },
+      {
+        "type": "header",
+        "content": "Title Settings"
+      },
+      {
+        "type": "text",
+        "id": "title_part1",
+        "label": "Title Part 1 (Yellow)",
+        "default": "¿QUÉ TIENE"
+      },
+      {
+        "type": "text",
+        "id": "title_part2",
+        "label": "Title Part 2 (White)",
+        "default": "Y"
+      },
+      {
+        "type": "text",
+        "id": "title_part3",
+        "label": "Title Part 3 (White)",
+        "default": "PORQUÉ"
+      },
+      {
+        "type": "text",
+        "id": "title_part4",
+        "label": "Title Part 4 (Yellow)",
+        "default": "FUNCIONA?"
+      },
+      {
+        "type": "header",
+        "content": "Ingredient 1 - Maca Negra"
+      },
+      {
+        "type": "text",
+        "id": "ingredient1_icon",
+        "label": "Ingredient 1 Icon",
+        "default": "ingrediente-macanegra.svg"
+      },
+      {
+        "type": "text",
+        "id": "ingredient1_name",
+        "label": "Ingredient 1 Name",
+        "default": "MACA NEGRA"
+      },
+      {
+        "type": "textarea",
+        "id": "ingredient1_description",
+        "label": "Ingredient 1 Description",
+        "default": "Este potente superalimento andino combate la fatiga y el estrés, elevando tus niveles de energía, mejorando la resistencia física y también potenciando el deseo sexual."
+      },
+      {
+        "type": "header",
+        "content": "Ingredient 2 - Horny Goat Weed"
+      },
+      {
+        "type": "text",
+        "id": "ingredient2_icon",
+        "label": "Ingredient 2 Icon",
+        "default": "ingrediente-hornygoatweed.svg"
+      },
+      {
+        "type": "text",
+        "id": "ingredient2_name",
+        "label": "Ingredient 2 Name",
+        "default": "HORNY GOAT WEED"
+      },
+      {
+        "type": "textarea",
+        "id": "ingredient2_description",
+        "label": "Ingredient 2 Description",
+        "default": "Su activo natural mejora el flujo sanguíneo para facilitar erecciones más firmes y potentes, actuando directamente como un poderoso impulsor del deseo y la libido masculina."
+      },
+      {
+        "type": "header",
+        "content": "Ingredient 3 - Tongkat Ali"
+      },
+      {
+        "type": "text",
+        "id": "ingredient3_icon",
+        "label": "Ingredient 3 Icon",
+        "default": "ingrediente-tongkatali.svg"
+      },
+      {
+        "type": "text",
+        "id": "ingredient3_name",
+        "label": "Ingredient 3 Name",
+        "default": "TONGKAT ALI"
+      },
+      {
+        "type": "textarea",
+        "id": "ingredient3_description",
+        "label": "Ingredient 3 Description",
+        "default": "Reconocido por su capacidad para optimizar la producción de testosterona, se traduce en un notable aumento de tu fuerza muscular, potencia física y un deseo sexual insaciable."
+      },
+      {
+        "type": "header",
+        "content": "Ingredient 4 - Zinc"
+      },
+      {
+        "type": "text",
+        "id": "ingredient4_icon",
+        "label": "Ingredient 4 Icon",
+        "default": "zinc.svg"
+      },
+      {
+        "type": "text",
+        "id": "ingredient4_name",
+        "label": "Ingredient 4 Name",
+        "default": "ZINC"
+      },
+      {
+        "type": "textarea",
+        "id": "ingredient4_description",
+        "label": "Ingredient 4 Description",
+        "default": "Clave no solo para la producción de testosterona, sino que también asegura la correcta asimilación de cada ingrediente, maximizando la efectividad total de la fórmula."
+      },
+      {
+        "type": "header",
+        "content": "Warning Box"
+      },
+      {
+        "type": "text",
+        "id": "warning_icon",
+        "label": "Warning Icon",
+        "default": "advertencia.svg"
+      },
+      {
+        "type": "text",
+        "id": "warning_line1",
+        "label": "Warning Line 1 (Red)",
+        "default": "PRECAUCIÓN:"
+      },
+      {
+        "type": "text",
+        "id": "warning_line2",
+        "label": "Warning Line 2",
+        "default": "PUEDE CONVERTIRTE EN"
+      },
+      {
+  "type": "text",
+  "id": "desktop_background",
+  "label": "Desktop Background Image",
+  "default": "fondo-quetiene-16x9.jpg"
+},{
+        "type": "text",
+        "id": "warning_line3",
+        "label": "Warning Line 3",
+        "default": "UN HOMBRE INSACIABLE"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Ingredients"
+      }
+    ]
+  }
+{% endschema %}

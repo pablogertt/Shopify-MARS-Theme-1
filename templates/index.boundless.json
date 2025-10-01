@@ -1,0 +1,40 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "landing": {
+      "type": "landing-page",
+      "settings": {
+        "mobile_stars_bg": "portrait-stars.png",
+        "desktop_stars_bg": "portrait-stars.png",
+        "logo_image": "logo.png",
+        "mars_product_image": "supplement-mars.png",
+        "venus_product_image": "supplement-venus.png",
+        "mars_product_url": "/products/mars-potencia-testosterona",
+        "venus_product_url": "#",
+        "cart_icon": "cart.svg",
+        "coming_soon_icon": "check-time-icon.svg",
+        "payment_methods_image": "payment-methods.png",
+        "company_tagline": "Bienestar que perdura,salud para tu vida.",
+        "mars_button_text": "COMPRAR YÁ",
+        "venus_button_text": "PRONTO",
+        "mars_description": "Ayuda a restaurar elleón que llevas dentro.",
+        "venus_description": "Que la falta de deseono sea más un problema.",
+        "payment_text": "Aceptamos todos los medios de pago",
+        "copyright_text": "Saludable Siempre 2025 © Todos los derechos reservados.",
+        "business_name": "CORPORACION MEL & NETO E.I.R.L.",
+        "business_ruc": "RUC: 20612802573"
+      }
+    }
+  },
+  "order": [
+    "landing"
+  ]
+}

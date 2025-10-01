@@ -1,0 +1,763 @@
+{% comment %}
+  FAQ section - Frequently asked questions
+{% endcomment %}
+
+<section id="faq" class="faq relative bg-black text-white">
+
+
+  <!-- MOBILE VERSION -->
+
+  <div class="block md:hidden">
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col px-4 py-8">
+
+      <!-- Title -->
+      <div class="text-center mb-8">
+        <h2 class="text-4xl font-black">
+          <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+          <span class="text-white">{{ section.settings.title_line2 }}</span><br>
+          <span style="color: #EEC048;">{{ section.settings.title_line3 }}</span>
+        </h2>
+      </div>
+
+      <!-- FAQ Items -->
+      <div class="space-y-4 mb-8 flex flex-col
+      md:justify-center md:items-center">
+
+        {% for i in (1..33) %}
+          {% assign q_key = 'faq' | append: i | append: '_question' %}
+          {% assign a_key = 'faq' | append: i | append: '_answer' %}
+          <!-- Question {{ i }} -->
+          <div class="faq-item 
+        md:max-w-2xl md:w-full">
+            <button class="faq-question w-full text-left flex items-start gap-2" data-faq-id="{{ i }}">
+              <span id="arrow-{{ i }}" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+              <span style="color: #EEC048;" class="font-bold text-sm">{{ section.settings[q_key] }}</span>
+            </button>
+            <div id="answer-{{ i }}" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+              <p class="text-white text-sm pl-7 pt-2">
+                {{ section.settings[a_key] }}
+              </p>
+            </div>
+          </div>
+        {% endfor %}
+
+
+        <!-- CTA Button -->
+        <div class="mt-6">
+          <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="
+            flex justify-center items-center mx-auto
+            bg-[#EEC048]  pulse-subtle-yellow w-[14.74rem] max-w-sm h-16 text-center
+            rounded-2xl gap-x-[13px]">
+            <img
+              src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+              alt="Potencia"
+              class="-mr-4 h-10 ">
+            <div>
+              <p class="text-black font-black text-lg whitespace-nowrap">{{ section.settings.cta_main_text }}</p>
+              <p class="text-xs text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+            </div>
+            <img
+              src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+              alt="Potencia"
+              class="-ml-4 h-10 ">
+          </a>
+
+          <p class="text-xs font-thin text-center text-white/80 mt-3">
+            {{ section.settings.footer_line1 }}<br>
+            {{ section.settings.footer_line2 }}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block relative">
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col max-w-6xl mx-auto px-8 py-20">
+
+      <!-- Title -->
+      <div class="text-center mb-12">
+        <h2 class="text-7xl font-condensed">
+          <span class="text-white">{{ section.settings.desktop_title_line1 }}</span>
+          <br>
+          <span style="color: #EEC048;">{{ section.settings.desktop_title_line2 }}</span>
+          <span class="text-white">{{ section.settings.title_line3 }}</span>
+        </h2>
+      </div>
+
+      <!-- FAQ Grid - 2 columns with selected questions -->
+      <div class="grid grid-cols-2 gap-x-12 gap-y-8 mb-12">
+
+        <!-- Question 1 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="1"
+            data-type="desktop">
+            <span id="arrow-desktop-1" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq1_question }}</span>
+          </button>
+          <div id="answer-desktop-1" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq1_answer }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="5"
+            data-type="desktop">
+            <span id="arrow-desktop-5" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq5_question }}</span>
+          </button>
+          <div id="answer-desktop-5" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq5_answer }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="2"
+            data-type="desktop">
+            <span id="arrow-desktop-2" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq2_question }}</span>
+          </button>
+          <div id="answer-desktop-2" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq2_answer }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="6"
+            data-type="desktop">
+            <span id="arrow-desktop-6" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq6_question }}</span>
+          </button>
+          <div id="answer-desktop-6" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq6_answer }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="3"
+            data-type="desktop">
+            <span id="arrow-desktop-3" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq3_question }}</span>
+          </button>
+          <div id="answer-desktop-3" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq3_answer }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="7"
+            data-type="desktop">
+            <span id="arrow-desktop-7" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq7_question }}</span>
+          </button>
+          <div id="answer-desktop-7" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq7_answer }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="4"
+            data-type="desktop">
+            <span id="arrow-desktop-4" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq4_question }}</span>
+          </button>
+          <div id="answer-desktop-4" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq4_answer }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="faq-item">
+          <button
+            class="faq-question w-full text-left flex items-start gap-2"
+            data-faq-id="8"
+            data-type="desktop">
+            <span id="arrow-desktop-8" class="text-[#EEC048] text-xl transition-transform duration-300">►</span>
+            <span style="color: #EEC048;" class="font-bold text-xl">{{ section.settings.faq8_question }}</span>
+          </button>
+          <div id="answer-desktop-8" class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="text-white text-sm pl-7 pt-2">
+              {{ section.settings.faq8_answer }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Handle all FAQ clicks with event delegation
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', function() {
+        const faqId = this.getAttribute('data-faq-id');
+        const type = this.getAttribute('data-type');
+        
+        if (type === 'desktop') {
+          const answer = document.getElementById(`answer-desktop-${faqId}`);
+          const arrow = document.getElementById(`arrow-desktop-${faqId}`);
+          
+          if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+            answer.style.maxHeight = '0px';
+            arrow.innerHTML = '►';
+          } else {
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+            arrow.innerHTML = '▼';
+          }
+        } else {
+          // Mobile version
+          const answer = document.getElementById(`answer-${faqId}`);
+          const arrow = document.getElementById(`arrow-${faqId}`);
+          
+          if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+            answer.style.maxHeight = '0px';
+            arrow.innerHTML = '►';
+          } else {
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+            arrow.innerHTML = '▼';
+          }
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .faq-answer {
+    transition: max-height 0.3s ease-out;
+  }
+
+  .faq-question:focus {
+    outline: none;
+  }
+</style>
+
+{% schema %}
+  {
+    "name": "FAQ",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Title"
+      },
+      {
+        "type": "text",
+        "id": "desktop_title_line1",
+        "label": "Title Line 1",
+        "default": "PARA QUE NO TE "
+      },
+      {
+        "type": "text",
+        "id": "desktop_title_line2",
+        "label": "Title Line 2",
+        "default": "QUEDEN"
+      },
+      {
+        "type": "text",
+        "id": "title_line1",
+        "label": "Title Line 1",
+        "default": "PARA QUE"
+      },
+      {
+        "type": "text",
+        "id": "title_line2",
+        "label": "Title Line 2",
+        "default": "NO TE QUEDEN"
+      },
+      {
+        "type": "text",
+        "id": "title_line3",
+        "label": "Title Line 3 (Yellow)",
+        "default": "DUDAS"
+      },
+      {
+        "type": "header",
+        "content": "FAQ Questions & Answers"
+      },
+      {
+        "type": "text",
+        "id": "cta_url",
+        "label": "CTA Button URL",
+        
+      },
+      {
+        "type": "text",
+        "id": "faq1_question",
+        "label": "FAQ 1 Question",
+        "default": "¿Cuál es la dosis recomendada?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq1_answer",
+        "label": "FAQ 1 Answer",
+        "default": "La dosis recomendada es de 1 a 2 cápsulas al día. Es importante no exceder esta cantidad para obtener los mejores resultados de forma segura."
+      },
+      {
+        "type": "text",
+        "id": "faq2_question",
+        "label": "FAQ 2 Question",
+        "default": "¿En qué momento del día debo tomar las cápsulas?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq2_answer",
+        "label": "FAQ 2 Answer",
+        "default": "Recomendamos tomar las cápsulas por la mañana, junto con tu desayuno. Esto permite que los ingredientes activos trabajen a lo largo del día, brindándote energía y vitalidad."
+      },
+      {
+        "type": "text",
+        "id": "faq3_question",
+        "label": "FAQ 3 Question",
+        "default": "¿Debo tomarlas con comida o en ayunas?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq3_answer",
+        "label": "FAQ 3 Answer",
+        "default": "Para una mejor absorción y para evitar cualquier posible molestia estomacal, es ideal consumirlas junto con una comida."
+      },
+      {
+        "type": "text",
+        "id": "faq4_question",
+        "label": "FAQ 4 Question",
+        "default": "¿Necesito tomar descansos o \"ciclar\" el producto?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq4_answer",
+        "label": "FAQ 4 Answer",
+        "default": "Recomendamos un uso continuo durante 3 meses, seguido de un descanso de 1 mes. Esto permite que tu cuerpo siga respondiendo de manera óptima a los ingredientes."
+      },
+      {
+        "type": "text",
+        "id": "faq5_question",
+        "label": "FAQ 5 Question",
+        "default": "¿Qué pasa si olvido tomar una dosis?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq5_answer",
+        "label": "FAQ 5 Answer",
+        "default": "Si olvidas una dosis, simplemente continúa con la siguiente dosis programada. No es necesario que tomes una dosis doble para compensar."
+      },
+      {
+        "type": "text",
+        "id": "faq6_question",
+        "label": "FAQ 6 Question",
+        "default": "¿En cuánto tiempo empezaré a notar los efectos?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq6_answer",
+        "label": "FAQ 6 Answer",
+        "default": "Aunque algunos hombres notan beneficios en los primeros días, los efectos más significativos suelen aparecer después de 3 a 4 semanas de uso continuo, a medida que los niveles de los compuestos se estabilizan en tu organismo."
+      },
+      {
+        "type": "text",
+        "id": "faq7_question",
+        "label": "FAQ 7 Question",
+        "default": "¿Quiénes no deberían tomar este producto?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq7_answer",
+        "label": "FAQ 7 Answer",
+        "default": "Este producto no es apto para menores de 18 años, mujeres, o personas con condiciones médicas preexistentes graves, especialmente problemas cardíacos, hepáticos o renales."
+      },
+      {
+        "type": "text",
+        "id": "faq8_question",
+        "label": "FAQ 8 Question",
+        "default": "¿Tiene algún efecto secundario?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq8_answer",
+        "label": "FAQ 8 Answer",
+        "default": "Los ingredientes son naturales y generalmente bien tolerados. Sin embargo, en casos aislados, algunas personas sensibles podrían experimentar ligeras molestias digestivas. Si esto ocurre, asegúrate de tomarlo siempre con comida."
+      },
+      {
+        "type": "text",
+        "id": "faq9_question",
+        "label": "FAQ 9 Question",
+        "default": "¿Puedo consumir alcohol si estoy tomando MARS?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq9_answer",
+        "label": "FAQ 9 Answer",
+        "default": "El consumo moderado de alcohol no interfiere directamente. Sin embargo, el exceso de alcohol puede contrarrestar los beneficios del producto, especialmente en el rendimiento sexual y físico."
+      },
+      {
+        "type": "text",
+        "id": "faq10_question",
+        "label": "FAQ 10 Question",
+        "default": "¿Interactúa con otros medicamentos?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq10_answer",
+        "label": "FAQ 10 Answer",
+        "default": "Si estás bajo tratamiento médico, especialmente con medicamentos para la presión arterial, diabetes o anticoagulantes, es fundamental que consultes a tu doctor antes de empezar a tomar este o cualquier otro suplemento."
+      },
+      {
+        "type": "text",
+        "id": "faq11_question",
+        "label": "FAQ 11 Question",
+        "default": "¿El producto cuenta con registro sanitario?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq11_answer",
+        "label": "FAQ 11 Answer",
+        "default": "Sí, nuestro producto cumple con toda la normativa peruana vigente y cuenta con los registros sanitarios correspondientes, garantizando su calidad y seguridad para el consumo."
+      },
+      {
+        "type": "text",
+        "id": "faq12_question",
+        "label": "FAQ 12 Question",
+        "default": "¿Este producto funciona como un viagra, con efecto inmediato?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq12_answer",
+        "label": "FAQ 12 Answer",
+        "default": "No. Este no es un fármaco de efecto inmediato. Es un suplemento que trabaja de forma progresiva para mejorar la función sexual de manera integral: aumenta la libido, mejora la calidad de la erección y la resistencia a largo plazo. Aunque tenemos muchos casos que si."
+      },
+      {
+        "type": "text",
+        "id": "faq13_question",
+        "label": "FAQ 13 Question",
+        "default": "¿Me ayudará a combatir la eyaculación precoz?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq13_answer",
+        "label": "FAQ 13 Answer",
+        "default": "Al mejorar la resistencia general y el equilibrio hormonal, muchos usuarios reportan un mayor control y una mejora en su rendimiento, aunque no es su función principal."
+      },
+      {
+        "type": "text",
+        "id": "faq14_question",
+        "label": "FAQ 14 Question",
+        "default": "¿Aumentará el tamaño de mi miembro?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq14_answer",
+        "label": "FAQ 14 Answer",
+        "default": "No. Ningún suplemento en cápsulas puede aumentar el tamaño del miembro de forma permanente. Nuestro producto se enfoca en mejorar la calidad y firmeza de la erección, lo que puede dar una sensación de mayor plenitud."
+      },
+      {
+        "type": "text",
+        "id": "faq15_question",
+        "label": "FAQ 15 Question",
+        "default": "¿Realmente sentiré un aumento en mi libido?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq15_answer",
+        "label": "FAQ 15 Answer",
+        "default": "Sí. Ingredientes como el Tongkat Ali y el Horny Goat Weed son reconocidos mundialmente por sus propiedades afrodisíacas que potencian el deseo y el apetito sexual."
+      },
+      {
+        "type": "text",
+        "id": "faq16_question",
+        "label": "FAQ 16 Question",
+        "default": "Los efectos que obtenga, ¿son permanentes?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq16_answer",
+        "label": "FAQ 16 Answer",
+        "default": "Los beneficios se mantienen mientras se consuma el producto de manera regular. Al ser un apoyo nutricional, si dejas de tomarlo, tu cuerpo volverá gradualmente a su estado base."
+      },
+      {
+        "type": "text",
+        "id": "faq17_question",
+        "label": "FAQ 17 Question",
+        "default": "¿Este producto es seguro para la próstata?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq17_answer",
+        "label": "FAQ 17 Answer",
+        "default": "Sí. Los ingredientes utilizados son naturales y no se ha demostrado que tengan efectos negativos sobre la salud prostática. De hecho, el Zinc es un mineral esencial para el buen funcionamiento de la próstata."
+      },
+      {
+        "type": "text",
+        "id": "faq18_question",
+        "label": "FAQ 18 Question",
+        "default": "¿Puede ayudarme si sufro de Hiperplasia Benigna de Próstata (HBP)?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq18_answer",
+        "label": "FAQ 18 Answer",
+        "default": "Sí. Los ingredientes utilizados son naturales y no se ha demostrado que tengan efectos negativos sobre la salud prostática. De hecho, el Zinc es un mineral esencial para el buen funcionamiento de la próstata."
+      },
+      {
+        "type": "text",
+        "id": "faq19_question",
+        "label": "FAQ 19 Question",
+        "default": "¿Me ayudará a ganar masa muscular en el gimnasio?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq19_answer",
+        "label": "FAQ 19 Answer",
+        "default": "Sí. Al optimizar los niveles de testosterona y aumentar la energía, el producto crea un entorno anabólico más favorable para el crecimiento muscular, la fuerza y una mejor recuperación."
+      },
+      {
+        "type": "text",
+        "id": "faq20_question",
+        "label": "FAQ 20 Question",
+        "default": "¿Funciona como un pre-entreno?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq20_answer",
+        "label": "FAQ 20 Answer",
+        "default": "Aunque no contiene los estimulantes típicos de un pre-entreno, la Maca Negra te proporcionará un impulso de energía y resistencia sostenida, ideal para tus sesiones de entrenamiento."
+      },
+      {
+        "type": "text",
+        "id": "faq21_question",
+        "label": "FAQ 21 Question",
+        "default": "¿Sentiré más fuerza durante mis rutinas?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq21_answer",
+        "label": "FAQ 21 Answer",
+        "default": "Definitivamente. La combinación del Tongkat Ali para la testosterona y la Maca Negra para la resistencia se traduce en un aumento notable de la fuerza y la potencia muscular."
+      },
+      {
+        "type": "text",
+        "id": "faq22_question",
+        "label": "FAQ 22 Question",
+        "default": "¿Cuánto tiempo tarda en llegar mi pedido?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq22_answer",
+        "label": "FAQ 22 Answer",
+        "default": "Para Lima Metropolitana, la entrega se realiza en 24 a 48 horas. Para envíos a provincias, el tiempo estimado es de 2 a 5 días hábiles."
+      },
+      {
+        "type": "text",
+        "id": "faq23_question",
+        "label": "FAQ 23 Question",
+        "default": "El empaque del envío, ¿es discreto?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq23_answer",
+        "label": "FAQ 23 Answer",
+        "default": "Absolutamente. Tu privacidad es nuestra prioridad. Todos los pedidos se envían en cajas genéricas sin logos ni descripciones del contenido, garantizando total discreción."
+      },
+      {
+        "type": "text",
+        "id": "faq24_question",
+        "label": "FAQ 24 Question",
+        "default": "¿Cuál es el costo del envío?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq24_answer",
+        "label": "FAQ 24 Answer",
+        "default": "Ofrecemos envío gratuito a todo Lima Metropolitana y provincias. Existen casos especiales donde el envío se especifica como un costo adicional."
+      },
+      {
+        "type": "text",
+        "id": "faq25_question",
+        "label": "FAQ 25 Question",
+        "default": "¿Cómo puedo hacerle seguimiento a mi pedido?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq25_answer",
+        "label": "FAQ 25 Answer",
+        "default": "Una vez despachado tu pedido, te enviaremos un código de seguimiento a tu correo o WhatsApp para que puedas rastrearlo en tiempo real."
+      },
+      {
+        "type": "text",
+        "id": "faq26_question",
+        "label": "FAQ 26 Question",
+        "default": "¿Qué métodos de pago aceptan?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq26_answer",
+        "label": "FAQ 26 Answer",
+        "default": "Aceptamos todas las tarjetas de crédito y débito (Visa, MasterCard, Amex), transferencias bancarias (BCP, Interbank, BBVA) y pagos a través de billeteras digitales como Yape y Plin."
+      },
+      {
+        "type": "text",
+        "id": "faq27_question",
+        "label": "FAQ 27 Question",
+        "default": "¿Tienen opción de pago contra entrega?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq27_answer",
+        "label": "FAQ 27 Answer",
+        "default": "Sí, ofrecemos la opción de pago contra entrega a todo Perú. Puedes pagar en efectivo (solo Lima), Yape, Plin o con tarjeta al momento de recibir tu producto o recoger del operador logístico."
+      },
+      {
+        "type": "text",
+        "id": "faq28_question",
+        "label": "FAQ 28 Question",
+        "default": "¿Es seguro pagar con mi tarjeta en su sitio web?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq28_answer",
+        "label": "FAQ 28 Answer",
+        "default": "Totalmente. Nuestra página cuenta con certificado de seguridad SSL y trabajamos con las pasarelas de pago más seguras del mercado para proteger tu información en todo momento."
+      },
+      {
+        "type": "text",
+        "id": "faq29_question",
+        "label": "FAQ 29 Question",
+        "default": "¿Qué pasaría si una mujer toma este producto?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq29_answer",
+        "label": "FAQ 29 Answer",
+        "default": "No es recomendable. Está formulado para el sistema hormonal masculino. En una mujer, podría causar desbalances hormonales no deseados."
+      },
+      {
+        "type": "text",
+        "id": "faq30_question",
+        "label": "FAQ 30 Question",
+        "default": "¿Puedo tomar más de la dosis recomendada para ver resultados más rápidos?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq30_answer",
+        "label": "FAQ 30 Answer",
+        "default": "No. Aumentar la dosis no acelerará los resultados y podría ser contraproducente. La dosis recomendada está estudiada para ser segura y efectiva. La constancia es la clave."
+      },
+      {
+        "type": "text",
+        "id": "faq31_question",
+        "label": "FAQ 31 Question",
+        "default": "¿El producto cambiará mi olor corporal o el sabor de mis fluidos?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq31_answer",
+        "label": "FAQ 31 Answer",
+        "default": "No hay evidencia científica ni reportes de usuarios que indiquen que los ingredientes de la fórmula causen algún cambio perceptible en olores corporales o sabores."
+      },
+      {
+        "type": "text",
+        "id": "faq32_question",
+        "label": "FAQ 32 Question",
+        "default": "¿Me volveré más agresivo por el aumento de testosterona?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq32_answer",
+        "label": "FAQ 32 Answer",
+        "default": "No. El producto ayuda a optimizar tus niveles de testosterona a un rango saludable y natural, no a niveles suprafisiológicos. Esto se asocia con mejor humor, confianza y vitalidad, no con agresividad."
+      },
+      {
+        "type": "text",
+        "id": "faq33_question",
+        "label": "FAQ 33 Question",
+        "default": "¿Qué pasa si mi mascota se come una cápsula por accidente?"
+      },
+      {
+        "type": "textarea",
+        "id": "faq33_answer",
+        "label": "FAQ 33 Answer",
+        "default": "Aunque los ingredientes son naturales, no están destinados para animales. Si esto ocurre, contacta a tu veterinario de inmediato por precaución."
+      },
+      {
+        "type": "header",
+        "content": "CTA Button"
+      },
+      {
+        "type": "text",
+        "id": "cta_icon",
+        "label": "CTA Icon",
+        "default": "cart.svg"
+      },
+      {
+        "type": "text",
+        "id": "cta_main_text",
+        "label": "CTA Main Text",
+        "default": "COMIENZA HOY"
+      },
+      {
+        "type": "text",
+        "id": "cta_sub_text",
+        "label": "CTA Sub Text",
+        "default": "(PAGALO AL RECIBIR)"
+      },
+      {
+        "type": "header",
+        "content": "Footer Text"
+      },
+      {
+        "type": "text",
+        "id": "footer_line1",
+        "label": "Footer Line 1",
+        "default": "(*) Paga en contraentrega"
+      },
+      {
+        "type": "text",
+        "id": "footer_line2",
+        "label": "Footer Line 2",
+        "default": "(*) Págalo hasta en 12 cuotas"
+      }
+    ],
+    "presets": [
+      {
+        "name": "FAQ"
+      }
+    ]
+  }
+{% endschema %}

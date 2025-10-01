@@ -1,0 +1,848 @@
+
+{% comment %}
+  Shopping Cart Section
+{% endcomment %}
+
+<section id="shopping-cart" class="shopping-cart relative bg-black text-white min-h-screen">
+  <div id="cod-spawn-point" class="fixed top-0 left-0 w-0 h-0 pointer-events-none opacity-0">
+
+
+  <form method="post" action="/cart">
+    <button type="submit" name="checkout">Checkout</button>
+    </form> 
+  </div>
+
+
+  <!-- MOBILE VERSION VERSION -->
+  <div class="md:hidden ">
+    <!-- Background gradient -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black opacity-50"></div>
+
+        <!-- Content Container -->
+        <div class="relative z-10 px-4 py-12 md:max-w-6xl md:mx-auto md:px-8 md:py-20">
+          
+          <!-- Header -->
+          <div class="text-center mb-10 md:mb-16">
+            <h1 class="text-4xl font-black mb-3 md:text-6xl">
+              <span style="color: #F4D849;">TU CARRITO</span>
+            </h1>
+            <p class="text-sm text-gray-400 md:text-base">
+              {{ section.settings.subtitle }}
+            </p>
+          </div>
+
+          {% if cart.item_count > 0 %}
+            <!-- Cart Items Container -->
+            <div class="flex flex-col lg:flex-row gap-8 mb-10">
+              
+              <!-- Items List -->
+              <div class="flex-1">
+                <div class="bg-gray-900/50 rounded-xl p-3 border border-gray-800">
+                  
+                  <!-- Cart Items -->
+                  {% for item in cart.items %}
+                    <div id="item-mobile-{{ item.key }}" class="flex gap-2 pb-6 mb-6 border-b border-gray-800 last:border-0 last:pb-0 last:mb-0">
+                      
+                      <!-- Product Image -->
+                      <div class="flex-shrink-0">
+                        <img
+                          src="{{ item.image | img_url: '120x120' }}"
+                          alt="{{ item.title }}"
+                          class="w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover border-2 border-[#F4D849]/20">
+                      </div>
+
+                      <!-- Product Details -->
+                      <div class="bg-r1ed-500">
+                        <h3 class=" text-sm font-bold text-white mb-1 bg-pur1ple-500">{{ item.title }}</h3>
+                        <p class="text-xs text-gray-400 mb-2 prose">{{ item.product.description }}</p>
+
+                        <!-- Quantity Controls -->
+                        <div class="flex items-center gap-3 mt-3">
+                          <div class="flex items-center bg-gray-800 rounded-lg">
+                            <button 
+                              class="px-3.5 py-1 text-[#F4D849] hover:bg-gray-700 rounded-l-lg transition-colors"
+                              onclick="updateQuantity('{{ item.key }}', {{ item.quantity | minus: 1 }})">
+                              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                              </svg>
+                            </button>
+                            <span id="qty-mobile-{{ item.key }}" class="px-2.5 py-1 font-semibold text-sm">{{ item.quantity }}</span>
+                            <button 
+                              class="px-3.5 py-1 text-[#F4D849] hover:bg-gray-700 rounded-r-lg transition-colors"
+                              onclick="updateQuantity('{{ item.key }}', {{ item.quantity | plus: 1 }})">
+                              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                              </svg>
+                            </button>
+                          </div>
+                          
+                          <!-- Remove Item -->
+                          <button 
+                            class="text-red-500 hover:text-red-400 transition-colors"
+                            onclick="removeItem('{{ item.key }}')">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Price -->
+                    <div class=" flex-1 text-right bg-lim1e-200 ">
+                      <p id="price-mobile-{{ item.key }}" class="font-extrabold text-[#F4D849]
+                      
+                      bg-orang1e-500 whitespace-nowrap">
+                        {{ item.final_line_price | money }}
+                      </p>
+                        {% if item.original_price != item.final_price %}
+                          <p class="text-sm text-gray-500 line-through">
+                            {{ item.original_line_price | money }}
+                          </p>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                  
+                
+                </div>
+              </div>
+
+              <!-- Order Summary -->
+              <div class="lg:w-96">
+                <div class="bg-gradient-to-b from-gray-900/70 to-gray-900/50 rounded-xl p-6 border border-[#F4D849]/20">
+                  <h2 class="text-2xl font-bold mb-6 text-center">
+                    {{ section.settings.summary_title }}
+                  </h2>
+
+                  <!-- Summary Lines -->
+                  <div class="space-y-3 mb-6">
+                    <div class="flex justify-between">
+                      <span class="text-gray-400">{{ section.settings.subtotal_label }}</span>
+                      <span id="cart-subtotal-mobile" class="font-bold">{{ cart.items_subtotal_price | money }}</span>
+                    </div>
+                    
+                    {% if cart.total_discount > 0 %}
+                      <div class="flex justify-between text-green-500">
+                        <span>{{ section.settings.discount_label }}</span>
+                        <span class="font-bold">-{{ cart.total_discount | money }}</span>
+                      </div>
+                    {% endif %}
+                    
+                    <div class="flex justify-between">
+                      <span class="text-gray-400">{{ section.settings.shipping_label }}</span>
+                      <span class="text-sm italic">{{ section.settings.shipping_text }}</span>
+                    </div>
+                  </div>
+
+                  <!-- Total -->
+                  <div class="border-t border-gray-700 pt-4">
+                    <div class="flex justify-between items-center">
+                      <span class="text-xl font-bold">TOTAL</span>
+                      <span id="cart-total-mobile" class="text-3xl font-black text-[#F4D849]">
+                        {{ cart.total_price | money }}
+                      </span>
+                    </div>
+                  </div>
+
+                  </div>
+              </div>
+
+          <!-- Buy Buttons -->
+          <div  id="two-buy-buttons-mobile" class="space-y-6 mx-auto mb-2 
+          flex flex-col items-center">
+            <!-- COD Button -->
+            <button id="pack1-cod-mobile" class="p-2.5 bg-[#EEC048]  rounded-xl w-[16rem]
+                   flex gap-4 scale-[1.2]">
+              <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url}}" class="w-16 mx-auto">
+              <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">CONTRA ENTREGA</p>
+                <p class="line-clamp-1 font-medium text-[0.78rem]">(YAPE | PLIN | TARJETA)</p>
+              </div>
+            </button>
+            <!-- CC/DC Button -->
+            <button id="pack1-cc-mobile" class="p-2.5 bg-[#EEC048] rounded-xl w-[16rem]
+                    flex gap-4 scale-[1.2]">
+              <img src="{{ section.settings.card_icon | default: 'tarjeta.svg' | asset_url }}" class="w-16 mx-auto">
+              <div class="flex mx-auto items-start flex-col text-black w-full -space-y-1">
+                <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">AHORA MISMO</p>
+                <p class="line-clamp-1 font-medium text-[0.78rem]">(+5 MEDIOS DE PAGO)</p>
+              </div>
+            </button>
+          </div>
+
+
+
+              <!-- Order Summary -->
+              <div class="lg:w-96">
+                <div class="bg-gradient-to-b from-gray-900/70 to-gray-900/50 rounded-xl p-6 border border-[#F4D849]/20">
+                
+                  <!-- Security Badges -->
+                  <div class="mt-6 flex justify-center gap-4">
+                    <img
+                      src="{{ section.settings.payment_methods | default: 'payment-methods.png' | asset_url }}"
+                      alt="Payment Methods"
+                      class="h-16 ">
+                  </div>
+
+                  <div class="-mt-2 flex justify-center gap-4">
+                    <img
+                      src="{{ section.settings.guarantee_seals_image | asset_url }}"
+                      alt="Guarantee Seals"
+                      class="h-[4.2rem]">
+                  </div>
+
+                  <!-- Trust Messages -->
+                  <div class="mt-6 space-y-2 text-center">
+                    <p class="text-xs text-gray-500">
+                      <span class="text-green-500">✓</span> {{ section.settings.trust_message1 }}
+                    </p>
+                    <p class="text-xs text-gray-500">
+                      <span class="text-green-500">✓</span> {{ section.settings.trust_message2 }}
+                    </p>
+                    <p class="text-xs text-gray-500">
+                      <span class="text-green-500">✓</span> {{ section.settings.trust_message3 }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+
+            </div>
+
+          
+
+          {% else %}
+            <!-- Empty Cart -->
+            <div class="text-center py-20">
+              <div class="mb-8">
+                <svg class="w-32 h-32 mx-auto text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+              </div>
+              <h2 class="text-2xl font-bold mb-4">{{ section.settings.empty_cart_title }}</h2>
+              <p class="text-gray-400 mb-8">{{ section.settings.empty_cart_message }}</p>
+              <a 
+                href="{{ section.settings.shop_url | default: '/' }}"
+                class="inline-flex items-center gap-x-4 
+                bg-[#F4D849] hover:bg-[#E6C200] 
+                px-8 h-16 rounded-2xl transition-colors">
+                <img
+                  src="{{ section.settings.shop_icon | default: 'energyboost8.svg' | asset_url }}"
+                  alt="Power"
+                  class="h-20">
+                <span class="text-black font-black text-xl">{{ section.settings.shop_button_text }}</span>
+                <img
+                  src="{{ section.settings.shop_icon | default: 'energyboost8.svg' | asset_url }}"
+                  alt="Power"
+                  class="h-20">
+              </a>
+            </div>
+          {% endif %}
+        </div>
+        
+  
+      <!-- Footer -->
+      <div class="text-center mb-14 text-gray-500 text-xs">
+        <p class="mb-1">{{ settings.copyright_text }}</p>
+        <p class="text-xs">
+          {{ settings.business_name }}<br>
+          {{ settings.business_ruc }}
+        </p>
+      </div>
+
+    </div>
+
+
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block">
+    <!-- Background gradient -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black opacity-50"></div>
+
+          
+
+        <!-- Content Container -->
+        <div class="relative z-10 px-4 py-12 md:max-w-6xl md:mx-auto md:px-8 md:py-20">
+          
+          <!-- Header -->
+          <div class="text-center mb-10 md:mb-16">
+            <h1 class="text-4xl font-black mb-3 md:text-6xl">
+              <span style="color: #F4D849;">TU CARRITO</span>
+
+            </h1>
+            <p class="text-sm text-gray-400 md:text-base">
+              {{ section.settings.subtitle }}
+            </p>
+          </div>
+
+          {% if cart.item_count > 0 %}
+            <!-- Cart Items Container -->
+            <div class="flex flex-col lg:flex-row gap-8 mb-10">
+              
+              <!-- Items List -->
+              <div class="flex-1">
+                <div class="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-gray-800">
+                  
+                  <!-- Cart Items -->
+                  {% for item in cart.items %}
+                    <div id="item-desktop-{{ item.key }}" class="flex gap-4 pb-6 mb-6 border-b border-gray-800 last:border-0 last:pb-0 last:mb-0">
+                      
+                      <!-- Product Image -->
+                      <div class="flex-shrink-0">
+                        <img
+                          src="{{ item.image | img_url: '120x120' }}"
+                          alt="{{ item.title }}"
+                          class="w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover border-2 border-[#F4D849]/20">
+                      </div>
+
+                      <!-- Product Details -->
+                      <div class="flex-1">
+                        <h3 class="font-bold text-white mb-1 md:text-lg">{{ item.title }}</h3>
+                        <p class="text-sm text-gray-400 mb-2  prose">{{ item.product.description }}</p>
+                        {% if item.variant.title != 'Default Title' %}
+                          <p class="text-xs text-gray-400 mb-2">{{ item.variant.title }}</p>
+                        {% endif %}
+                        
+                        <!-- Quantity Controls -->
+                        <div class="flex items-center gap-3 mt-3">
+                          <div class="flex items-center bg-gray-800 rounded-lg">
+                            <button 
+                              class="px-3 py-1 text-[#F4D849] hover:bg-gray-700 rounded-l-lg transition-colors"
+                              onclick="updateQuantity('{{ item.key }}', {{ item.quantity | minus: 1 }})">
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                              </svg>
+                            </button>
+                            <span id="qty-desktop-{{ item.key }}" class="px-4 py-1 font-bold">{{ item.quantity }}</span>
+                            <button 
+                              class="px-3 py-1 text-[#F4D849] hover:bg-gray-700 rounded-r-lg transition-colors"
+                              onclick="updateQuantity('{{ item.key }}', {{ item.quantity | plus: 1 }})">
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                              </svg>
+                            </button>
+                          </div>
+                          
+                          <!-- Remove Item -->
+                          <button 
+                            class="text-red-500 hover:text-red-400 transition-colors"
+                            onclick="removeItem('{{ item.key }}')">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Price -->
+                      <div class="text-right">
+                        <p id="price-desktop-{{ item.key }}" class="text-xl font-bold text-[#F4D849]">
+                          {{ item.final_line_price | money }}
+                        </p>
+                        {% if item.original_price != item.final_price %}
+                          <p class="text-sm text-gray-500 line-through">
+                            {{ item.original_line_price | money }}
+                          </p>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                  
+                
+                </div>
+              </div>
+
+              <!-- Order Summary -->
+              <div class="lg:w-96">
+                <div class="bg-gradient-to-b from-gray-900/70 to-gray-900/50 rounded-xl p-6 border border-[#F4D849]/20">
+                  <h2 class="text-2xl font-bold mb-6 text-center">
+                    {{ section.settings.summary_title }}
+                  </h2>
+
+                  <!-- Summary Lines -->
+                  <div class="space-y-3 mb-6">
+                    <div class="flex justify-between">
+                      <span class="text-gray-400">{{ section.settings.subtotal_label }}</span>
+                      <span id="cart-subtotal-desktop" class="font-bold">{{ cart.items_subtotal_price | money }}</span>
+                    </div>
+                    
+                    {% if cart.total_discount > 0 %}
+                      <div class="flex justify-between text-green-500">
+                        <span>{{ section.settings.discount_label }}</span>
+                        <span class="font-bold">-{{ cart.total_discount | money }}</span>
+                      </div>
+                    {% endif %}
+                    
+                    <div class="flex justify-between">
+                      <span class="text-gray-400">{{ section.settings.shipping_label }}</span>
+                      <span class="text-sm italic">{{ section.settings.shipping_text }}</span>
+                    </div>
+                  </div>
+
+                  <!-- Total -->
+                  <div class="border-t border-gray-700 pt-4 mb-6">
+                    <div class="flex justify-between items-center">
+                      <span class="text-xl font-bold">TOTAL</span>
+                      <span id="cart-total-desktop" class="text-3xl font-black text-[#F4D849]">
+                        {{ cart.total_price | money }}
+                      </span>
+                    </div>
+                  </div>
+
+
+
+                <!-- Buy Buttons -->
+                  <div id="two-buy-buttons-desktop" class="space-y-6 mx-auto mb-2 
+                  flex flex-col items-center">
+                    <!-- COD Button -->
+                    <button id="pack1-cod-desktop" class="p-2.5 bg-[#EEC048] rounded-xl w-[16rem]
+                          flex gap-4 scale-[1.2]">
+                      <img src="{{ section.settings.cod_icon | default: 'contraentrega.svg' | asset_url}}" class="w-16 mx-auto">
+                      <div class="flex flex-col text-black w-full -space-y-1 items-start">
+                        <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">CONTRA ENTREGA</p>
+                        <p class="line-clamp-1 font-medium text-[0.78rem]">(YAPE | PLIN | TARJETA)</p>
+                      </div>
+                    </button>
+                    <!-- CC/DC Button -->
+                    <button id="pack1-cc-desktop" class="p-2.5 bg-[#EEC048] rounded-xl w-[16rem]
+                            flex gap-4 scale-[1.2]">
+                      <img src="{{ section.settings.card_icon | default: 'tarjeta.svg' | asset_url }}" class="w-16 mx-auto">
+                      <div class="flex mx-auto items-start flex-col text-black w-full -space-y-1">
+                        <p class="line-clamp-1 font-bold font-condensed text-[1.35rem]">AHORA MISMO</p>
+                        <p class="line-clamp-1 font-medium text-[0.78rem]">(+5 MEDIOS DE PAGO)</p>
+                      </div>
+                    </button>
+                  </div>
+
+                  <!-- Security Badges -->
+                  <div class="mt-6 flex justify-center gap-4">
+                    <img
+                      src="{{ section.settings.payment_methods | default: 'payment-methods.png' | asset_url }}"
+                      alt="Payment Methods"
+                      class="h-16 ">
+                  </div>
+
+                  <div class="-mt-2 flex justify-center gap-4">
+                    <img
+                      src="{{ section.settings.guarantee_seals_image | asset_url }}"
+                      alt="Guarantee Seals"
+                      class="h-[4.2rem]">
+                  </div>
+
+                  <!-- Trust Messages -->
+                  <div class="mt-6 space-y-2 text-center">
+                    <p class="text-xs text-gray-500">
+                      <span class="text-green-500">✓</span> {{ section.settings.trust_message1 }}
+                    </p>
+                    <p class="text-xs text-gray-500">
+                      <span class="text-green-500">✓</span> {{ section.settings.trust_message2 }}
+                    </p>
+                    <p class="text-xs text-gray-500">
+                      <span class="text-green-500">✓</span> {{ section.settings.trust_message3 }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          
+
+          {% else %}
+            <!-- Empty Cart -->
+            <div class="text-center py-20">
+              <div class="mb-8">
+                <svg class="w-32 h-32 mx-auto text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+              </div>
+              <h2 class="text-2xl font-bold mb-4">{{ section.settings.empty_cart_title }}</h2>
+              <p class="text-gray-400 mb-8">{{ section.settings.empty_cart_message }}</p>
+              <a 
+                href="{{ section.settings.shop_url | default: '/' }}"
+                class="inline-flex items-center gap-x-4 
+                bg-[#F4D849] hover:bg-[#E6C200] 
+                px-8 h-16 rounded-2xl transition-colors">
+                <img
+                  src="{{ section.settings.shop_icon | default: 'energyboost8.svg' | asset_url }}"
+                  alt="Power"
+                  class="h-20">
+                <span class="text-black font-black text-xl">{{ section.settings.shop_button_text }}</span>
+                <img
+                  src="{{ section.settings.shop_icon | default: 'energyboost8.svg' | asset_url }}"
+                  alt="Power"
+                  class="h-20">
+              </a>
+            </div>
+          {% endif %}
+        </div>
+        
+
+      <!-- Footer -->
+      <div class="text-center text-gray-500 text-xs">
+        <p class="mb-2">{{ settings.copyright_text }}</p>
+        <p class="">
+          {{ settings.business_name }}<br>
+          {{ settings.business_ruc }}
+        </p>
+      </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// console.clear();
+
+  //#### COD FORM FUNCTIONALITY:
+document.addEventListener('DOMContentLoaded', function() {
+    // Replace these with your actual Shopify product variant IDs
+    const PACK1_VARIANT_ID = '{{ section.settings.pack1_variant_id }}';
+    const PACK2_VARIANT_ID = '{{ section.settings.pack2_variant_id }}';
+
+    setTimeout(() => {
+      console.log("Going to hide the real cod button");
+      Object.assign(document.getElementById('es-popup-button').style, {position: 'absolute', left: '-9999px'});
+    }, 2000);
+
+    // Credit Card buttons - Add to cart and go to checkout
+    function handleCreditCard(variantId) {
+      console.log("Handling credit card variant", variantId);
+    window.location.href = '{{ section.settings.checkout_url }}';
+    }
+    // COD buttons - EasySell COD
+    function handleCOD(variantId) {
+      console.log("Handling COD");
+      
+      const esButton = document.querySelector('.es-button-title');
+        if (esButton) {
+          esButton.click();
+        } else {
+          console.log('EasySell button not found');
+        }
+    }
+    // Add click handlers
+    document.getElementById('pack1-cc-mobile')?.addEventListener('click', () => handleCreditCard(PACK1_VARIANT_ID));
+    document.getElementById('pack2-cc-mobile')?.addEventListener('click', () => handleCreditCard(PACK2_VARIANT_ID));
+    document.getElementById('pack1-cod-mobile')?.addEventListener('click', () => handleCOD(PACK1_VARIANT_ID));
+    document.getElementById('pack2-cod-mobile')?.addEventListener('click', () => handleCOD(PACK2_VARIANT_ID));
+    // Desktop versions
+    document.getElementById('pack1-cc-desktop')?.addEventListener('click', () => handleCreditCard(PACK1_VARIANT_ID));
+    document.getElementById('pack2-cc-desktop')?.addEventListener('click', () => handleCreditCard(PACK2_VARIANT_ID));
+    document.getElementById('pack1-cod-desktop')?.addEventListener('click', () => handleCOD(PACK1_VARIANT_ID));
+    document.getElementById('pack2-cod-desktop')?.addEventListener('click', () => handleCOD(PACK2_VARIANT_ID));
+  });
+
+  //#### CART ITEMS CONTROL FUNCTIONALITY:
+
+  function formatMoney(cents) {
+  // Format cents to currency (adjust based on your store's currency)
+  return 'S/. ' + (cents / 100).toFixed(2);
+}
+
+function updateQuantity(key, quantity) {
+  if (quantity < 1) {
+    removeItem(key);
+    return;
+  }
+  
+  // Update both mobile and desktop loading states
+  const qtyMobile = document.getElementById('qty-mobile-' + key);
+  const qtyDesktop = document.getElementById('qty-desktop-' + key);
+  if (qtyMobile) qtyMobile.textContent = '...';
+  if (qtyDesktop) qtyDesktop.textContent = '...';
+  
+  fetch('/cart/change.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: key, quantity: quantity })
+  })
+  .then(response => response.json())
+  .then(data => {
+    // Update quantity for both versions
+    if (qtyMobile) qtyMobile.textContent = quantity;
+    if (qtyDesktop) qtyDesktop.textContent = quantity;
+    
+    const updatedItem = data.items.find(item => item.key === key);
+    if (updatedItem) {
+      // Update prices for both versions
+      const priceMobile = document.getElementById('price-mobile-' + key);
+      const priceDesktop = document.getElementById('price-desktop-' + key);
+      if (priceMobile) priceMobile.textContent = formatMoney(updatedItem.final_line_price);
+      if (priceDesktop) priceDesktop.textContent = formatMoney(updatedItem.final_line_price);
+    }
+    
+    // Update totals for both versions
+    ['mobile', 'desktop'].forEach(version => {
+      const subtotal = document.getElementById('cart-subtotal-' + version);
+      const total = document.getElementById('cart-total-' + version);
+      if (subtotal) subtotal.textContent = formatMoney(data.items_subtotal_price);
+      if (total) total.textContent = formatMoney(data.total_price);
+    });
+    
+    // Update button onclick for both versions
+    ['mobile', 'desktop'].forEach(version => {
+      const itemDiv = document.getElementById('item-' + version + '-' + key);
+      if (itemDiv) {
+        const buttons = itemDiv.querySelectorAll('.bg-gray-800 button');
+        if (buttons[0]) buttons[0].setAttribute('onclick', `updateQuantity('${key}', ${quantity - 1})`);
+        if (buttons[1]) buttons[1].setAttribute('onclick', `updateQuantity('${key}', ${quantity + 1})`);
+      }
+    });
+  })
+  .catch(error => {
+    console.error('Error updating cart:', error);
+    location.reload();
+  });
+}
+
+function removeItem(key) {
+  // Fade out both versions
+  const itemMobile = document.getElementById('item-mobile-' + key);
+  const itemDesktop = document.getElementById('item-desktop-' + key);
+  if (itemMobile) itemMobile.style.opacity = '0.5';
+  if (itemDesktop) itemDesktop.style.opacity = '0.5';
+  
+  fetch('/cart/change.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: key, quantity: 0 })
+  })
+  .then(response => response.json())
+  .then(data => {
+    // Remove both versions from DOM
+    if (itemMobile) itemMobile.remove();
+    if (itemDesktop) itemDesktop.remove();
+    
+    // Update totals for both versions
+    ['mobile', 'desktop'].forEach(version => {
+      const subtotal = document.getElementById('cart-subtotal-' + version);
+      const total = document.getElementById('cart-total-' + version);
+      if (subtotal) subtotal.textContent = formatMoney(data.items_subtotal_price);
+      if (total) total.textContent = formatMoney(data.total_price);
+    });
+    
+    if (data.item_count === 0) {
+      location.reload();
+    }
+  })
+  .catch(error => {
+    console.error('Error removing item:', error);
+    location.reload();
+  });
+}
+</script>
+
+
+<style>
+  #shopping-cart [id^="item-"] {
+    transition: opacity 0.3s ease;
+  }
+  
+  #shopping-cart [id^="qty-"],
+  #shopping-cart [id^="price-"],
+  #cart-subtotal,
+  #cart-total {
+    transition: all 0.2s ease;
+  }
+
+  .prose-sm ul, .prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+.prose-sm p, .prose p {
+  margin-bottom: 0.5rem;
+}
+</style>
+
+
+{% schema %}
+  {
+    "name": "Shopping Cart",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General Settings"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Estás a un paso de transformar tu vida"
+      },{
+  "type": "text",
+  "id": "pack1_variant_id",
+  "label": "Pack 1 Variant ID",
+  "default": "47021298811047"
+},
+{
+  "type": "text",
+  "id": "pack2_variant_id", 
+  "label": "Pack 2 Variant ID",
+  "default": "47084361842855"
+},{
+  "type": "text",
+  "id": "cod_icon",
+  "label": "COD Icon",
+  "default": "contraentrega.svg"
+},
+{
+  "type": "text",
+  "id": "card_icon",
+  "label": "Card Icon", 
+  "default": "tarjeta.svg"
+},{
+  "type": "text",
+  "id": "checkout_url",
+  "label": "Checkout URL",
+  "default": "/checkout"
+},
+      {
+        "type": "header",
+        "content": "Discount Section"
+      },
+      {
+        "type": "text",
+        "id": "discount_placeholder",
+        "label": "Discount Code Placeholder",
+        "default": "Código de descuento"
+      },
+      {
+        "type": "text",
+        "id": "discount_button",
+        "label": "Apply Button Text",
+        "default": "APLICAR"
+      },
+      {
+        "type": "header",
+        "content": "Order Summary"
+      },
+      {
+        "type": "text",
+        "id": "summary_title",
+        "label": "Summary Title",
+        "default": "RESUMEN DEL PEDIDO"
+      },
+      {
+        "type": "text",
+        "id": "subtotal_label",
+        "label": "Subtotal Label",
+        "default": "Subtotal"
+      },
+      {
+        "type": "text",
+        "id": "discount_label",
+        "label": "Discount Label",
+        "default": "Descuento"
+      },
+      {
+        "type": "text",
+        "id": "shipping_label",
+        "label": "Shipping Label",
+        "default": "Envío"
+      },
+      {
+        "type": "text",
+        "id": "shipping_text",
+        "label": "Shipping Text",
+        "default": "Gratuito"
+      },
+      {
+        "type": "header",
+        "content": "Checkout Button"
+      },
+      {
+        "type": "header",
+        "content": "Security & Trust"
+      },
+      {
+        "type": "text",
+        "id": "payment_methods",
+        "label": "Payment Methods Image",
+        "default": "payment-methods.png"
+      },
+      {
+        "type": "text",
+        "id": "guarantee_seals_image",
+        "label": "Guarantee Seals Image",
+        "default": "sellos-de-garantia.png"
+      },
+      {
+        "type": "text",
+        "id": "trust_message1",
+        "label": "Trust Message 1",
+        "default": "Compra 100% segura"
+      },
+      {
+        "type": "text",
+        "id": "trust_message2",
+        "label": "Trust Message 2",
+        "default": "Envío rápido y discreto"
+      },
+      {
+        "type": "text",
+        "id": "trust_message3",
+        "label": "Trust Message 3",
+        "default": "Garantía de satisfacción"
+      },
+      {
+        "type": "header",
+        "content": "Continue Shopping"
+      },
+      {
+        "type": "text",
+        "id": "continue_shopping_url",
+        "label": "Continue Shopping URL",
+        "default": "/"
+      },
+      {
+        "type": "text",
+        "id": "continue_shopping_text",
+        "label": "Continue Shopping Text",
+        "default": "Continuar comprando"
+      },
+      {
+        "type": "header",
+        "content": "Empty Cart"
+      },
+      {
+        "type": "text",
+        "id": "empty_cart_title",
+        "label": "Empty Cart Title",
+        "default": "Tu carrito está vacío"
+      },
+      {
+        "type": "text",
+        "id": "empty_cart_message",
+        "label": "Empty Cart Message",
+        "default": "¡Es hora de llenarlo con poder masculino!"
+      },
+      {
+        "type": "text",
+        "id": "shop_url",
+        "label": "Shop URL",
+        "default": "/"
+      },
+      {
+        "type": "text",
+        "id": "shop_icon",
+        "label": "Shop Button Icon",
+        "default": "energyboost8.svg"
+      },
+      {
+        "type": "text",
+        "id": "shop_button_text",
+        "label": "Shop Button Text",
+        "default": "IR A LA TIENDA"
+      },
+    ],
+    "presets": [
+      {
+        "name": "Shopping Cart"
+      }
+    ]
+  }
+{% endschema %}

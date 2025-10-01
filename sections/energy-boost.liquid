@@ -1,0 +1,468 @@
+{% comment %}
+  Energy Boost section - Gym/fitness benefits
+{% endcomment %}
+
+<section id="energy-boost" class="energy-boost relative bg-black text-white 
+ overflow-visible">
+
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden">
+      <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-energia-a-tope.png' | asset_url }}"
+      alt="Gym background"
+      class="absolute -mt-[9.83rem] z-10 object-cover">
+
+    <!-- Dark overlay gradient -->
+    <div class="hidden absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/90"></div>
+
+    <!-- 100% Secure badge -->
+    <div class="absolute top-20 right-4 z-20">
+      <img
+        src="{{ section.settings.badge_image | default: 'sello-100_seguro.svg' | asset_url }}"
+        alt="100% Seguro"
+        class="w-[7.37rem]">
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col px-8 py-8">
+
+      <!-- Title -->
+      <div class="mb-6 mt-16">
+        <h2 class="text-[2.7rem] font-condensed leading-[0.9] drop-shadow-2xl" style="text-shadow: 3px 3px 6px rgba(0,0,0,0.9), 
+                          -1px -1px 3px rgba(0,0,0,0.5),
+                          5px 5px 15px rgba(0,0,0,0.7);">
+          <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+          <span class="text-[#EEC048]">{{ section.settings.title_line2 }}</span><br>
+          <span class="text-[#EEC048]">{{ section.settings.title_line3 }}</span>
+        </h2>
+        <p class="text-xs font-medium italic opacity-90 mt-2 drop-shadow-2xl" style="text-shadow: 3px 3px 6px rgba(0,0,0,0.9), 
+                          -1px -1px 3px rgba(0,0,0,0.5),
+                          5px 5px 15px rgba(0,0,0,0.7);">
+          {{ section.settings.subtitle_line | newline_to_br }}
+        </p>
+      </div>
+
+      <!-- Benefits -->
+      <div class="mt-[9.83rem] flex-grow flex flex-col space-y-6 font-bold">
+
+        <!-- Benefit 1 -->
+        <div class="flex items-center justify-between">
+          <img
+            src="{{ section.settings.benefit1_icon | default: 'kettlebell2.svg' | asset_url }}"
+            alt="Kettlebell"
+            class="w-20 h-20 bg1-white scale-[1.3] filter brightness-0 invert">
+          <div class="mr-4">
+            <p class="text-xs">
+              {{ section.settings.benefit1_text_start }}
+              <span class="font-bold text-[#EEC048]">{{ section.settings.benefit1_text_highlight }}</span>
+              {{ section.settings.benefit1_text_end }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="flex items-center">
+          <img
+            src="{{ section.settings.benefit2_icon | default: 'energyboost5.svg' | asset_url }}"
+            alt="Energy"
+            class="w-20 h-20 filter brightness-0 invert">
+          <div>
+            <p class="text-xs">
+              {{ section.settings.benefit2_text_start }}
+              <span class="font-bold text-[#EEC048]">{{ section.settings.benefit2_text_highlight }}</span>
+              {{ section.settings.benefit2_text_end }}</p>
+          </div>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="flex items-start">
+          <img
+            src="{{ section.settings.benefit3_icon | default: 'explosion-muscular.svg' | asset_url }}"
+            alt="Muscle"
+            class="w-20 h-20 filter brightness-0 invert">
+          <div>
+            <p class="text-xs">
+              <span class="font-bold text-[#EEC048]">{{ section.settings.benefit3_text_highlight }}</span>
+              {{ section.settings.benefit3_text_end }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="mt-6">
+        <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center mx-auto
+          bg-[#EEC048] w-[14.74rem] pulse-subtle-yellow max-w-sm h-16 text-center
+          rounded-2xl">
+          <img
+            src="{{ section.settings.cta_icon | default: 'energyboost8.svg' | asset_url }}"
+            alt="Potencia"
+            class="w-full h-full">
+          <div>
+            <p class="text-black font-black text-lg">{{ section.settings.cta_main_text }}</p>
+            <p class="-mt-1 text-xs text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+          </div>
+          <img
+            src="{{ section.settings.cta_icon | default: 'energyboost8.svg' | asset_url }}"
+            alt="Potencia"
+            class="w-full h-full">
+        </a>
+
+        <p class="text-xs font-thin text-center text-white/80 mt-3">
+          {{ section.settings.footer_line1 }}<br>
+          {{ section.settings.footer_line2 }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block relative">
+
+
+    <!-- Background image with overlay -->
+    <div class="absolute inset-0 left-[32rem]
+        [@media(max-width:896px)]:left-[6rem]
+    ">
+      <img
+        src="{{ section.settings.background_image | default: 'fondo-energia-a-tope.png' | asset_url }}"
+        alt="Gym background"
+        class="mx-auto min-w-[1100px] h-[1000px] 1mr-20 object-cover object-center
+        [@media(max-width:896px)]:h-[600px]
+        [@media(max-width:896px)]:min-w-[700px]
+        ">
+      <!-- Dark overlay gradient -->
+      <!-- Right edge fade -->
+      <div class="mx-auto w-[1100px] h-[1000px] absolute inset-0
+        [@media(max-width:896px)]:h-[600px]
+        [@media(max-width:896px)]:w-[700px]
+        [@media(max-width:896px)]:right-30
+      bg-gradient-to-l from-black from-5% to-transparent to-10% z-20">
+</div>
+      <!-- Top edge fade -->
+      <div class="absolute bg-1white inset-0 h-[1000px] bg-gradient-to-b from-black from-5% to-transparent to-10% z-20
+        [@media(max-width:896px)]:h-[600px]
+        [@media(max-width:896px)]:w-[900px]
+        ">
+</div>
+    </div>
+
+
+    <!-- Background image with overlay -->
+    <div class="absolute inset-0">
+      <img
+        src="{{ section.settings.stars_background | default: 'few-stars.jpg' | asset_url }}"
+        alt="Gym background"
+        class="min-w-[1920px]  z-0  object-cover opacity-30 h-[1080px] ">
+
+    </div>
+
+
+    <!-- Content Container -->
+    <div class="relative z-30 max-w-7xl mx-auto px-12 py-20 flex items-center justify-between">
+
+      <!-- Left Side - Content -->
+      <div class="flex-1 mt-28 flex flex-col 1bg-gray-500 max-w-2xl">
+        <!-- Title -->
+        <div class="mb-12">
+          <h2 class="text-8xl font-condensed leading-[0.9] drop-shadow-2xl" style="text-shadow: 3px 3px 6px rgba(0,0,0,0.9), 
+                            -1px -1px 3px rgba(0,0,0,0.5),
+                            5px 5px 15px rgba(0,0,0,0.7);">
+            <span class="text-white">{{ section.settings.title_line1 }}</span><br>
+            <span class="text-[#EEC048] line-clamp-1 w-[45rem]">{{ section.settings.title_line2 }} {{ section.settings.title_line3 }}</span>
+
+          </h2>
+          <p class="text-xl font-medium italic opacity-90 mt-4 drop-shadow-2xl" style="text-shadow: 3px 3px 6px rgba(0,0,0,0.9), 
+                            -1px -1px 3px rgba(0,0,0,0.5),
+                            5px 5px 15px rgba(0,0,0,0.7);">
+            {{ section.settings.subtitle_line }}
+          </p>
+        </div>
+
+        <!-- Benefits -->
+        <div class="flex flex-col -ml-[2rem]  space-y-3">
+          <!-- Benefit 1 -->
+          <div class="flex gap-6">
+            <img
+              src="{{ section.settings.benefit1_icon | default: 'kettlebell2.svg' | asset_url }}"
+              alt="Kettlebell"
+              class="w-32 h-32 
+              scale-[1.2] -mt-3 mb-3 
+              filter brightness-0 invert flex-shrink-0">
+            <div>
+              <p class="text-lg leading-relaxed">
+                {{ section.settings.benefit1_text_start }}
+                <span class="font-bold text-[#EEC048]">{{ section.settings.benefit1_text_highlight }}</span>
+                {{ section.settings.benefit1_text_end }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div class="flex items-start gap-6">
+            <img
+              src="{{ section.settings.benefit2_icon | default: 'energyboost5.svg' | asset_url }}"
+              alt="Energy"
+              class="w-32 h-32 
+              ml-2.5 -mr-2.5 
+              filter brightness-0 invert flex-shrink-0">
+            <div>
+              <p class="text-lg leading-relaxed">
+                {{ section.settings.benefit2_text_start }}
+                <span class="font-bold text-[#EEC048]">{{ section.settings.benefit2_text_highlight }}</span>
+                {{ section.settings.benefit2_text_end }}</p>
+            </div>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div class="flex items-start gap-6">
+            <img
+              src="{{ section.settings.benefit3_icon | default: 'explosion-muscular.svg' | asset_url }}"
+              alt="Muscle"
+              class="w-32 h-32 
+              ml-2.5 -mr-2.5 -mt-4 
+              filter brightness-0 invert flex-shrink-0">
+            <div>
+              <p class="text-lg leading-relaxed">
+                <span class="font-bold text-[#EEC048]">{{ section.settings.benefit3_text_highlight }}</span>
+                {{ section.settings.benefit3_text_end }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Product & CTA -->
+      <div class="flex-1 flex flex-col 1bg-purple-500  self-end items-end justify-center">
+        <!-- 100% Secure badge -->
+        <div class="absolute top-48 right-16 z-20">
+          <img
+            src="{{ section.settings.badge_image | default: 'sello-100_seguro.svg' | asset_url }}"
+            alt="100% Seguro"
+            class="w-[10rem] scale-[2] b1g-black">
+        </div>
+
+        <!-- CTA Button -->
+        <div class="flex flex-col justify-center items-center">
+          <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center -space-x-4 mt-4
+        bg-[#EEC048] pulse-subtle-yellow hover:bg-[#E6C200] transition-colors
+        w-[22.11rem] h-[4.91rem] 
+        rounded-2xl text-center">
+            <img
+              src="{{ section.settings.cta_icon | default: 'energyboost8.svg' | asset_url }}"
+              alt="Potencia"
+              class="w-24 h-24">
+
+            <div>
+              <p class="text-black font-black text-xl">{{ section.settings.cta_main_text }}</p>
+              <p class="text-sm text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+            </div>
+
+            <img
+              src="{{ section.settings.cta_icon | default: 'energyboost8.svg' | asset_url }}"
+              alt="Potencia"
+              class="w-24 h-24">
+          </a>
+          <p class="text-sm font-extralight text-white/80 mt-2">
+            {{ section.settings.footer_line1 }}<br>
+            {{ section.settings.footer_line2 }}
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Energy Boost",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "product_image",
+        "label": "Product Image"
+      },
+      {
+        "type": "header",
+        "content": "Images & Icons"
+      },
+      {
+        "type": "text",
+        "id": "background_image",
+        "label": "Background Image File",
+        "default": "fondo-energia-a-tope.png",
+        "info": "Enter the image file name from assets"
+      },
+      {
+        "type": "text",
+        "id": "badge_image",
+        "label": "Security Badge Image",
+        "default": "sello-100_seguro.svg",
+        "info": "Enter the badge image file name from assets"
+      },
+      {
+        "type": "header",
+        "content": "Title Settings"
+      },
+      {
+        "type": "text",
+        "id": "title_line1",
+        "label": "Title Line 1",
+        "default": "LLEVA TU"
+      },
+      {
+        "type": "text",
+        "id": "title_line2",
+        "label": "Title Line 2 (Yellow)",
+        "default": "ENERGÍA"
+      },
+      {
+        "type": "text",
+        "id": "title_line3",
+        "label": "Title Line 3 (Yellow)",
+        "default": "A TOPE"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_line",
+        "label": "Subtitle Line",
+        "default": "Tu aliado secreto para\nromper tus límites..."
+      },
+      {
+        "type": "header",
+        "content": "Benefit 1"
+      },
+      {
+        "type": "text",
+        "id": "benefit1_icon",
+        "label": "Benefit 1 Icon",
+        "default": "kettlebell2.svg"
+      },
+      {
+        "type": "text",
+        "id": "benefit1_text_start",
+        "label": "Benefit 1 Text Start",
+        "default": "Promueve la optimización de tus niveles de testosterona de forma natural, clave para"
+      },
+      {
+        "type": "text",
+        "id": "benefit1_text_highlight",
+        "label": "Benefit 1 Highlighted Text",
+        "default": "aumentar la fuerza y potenciar el desarrollo muscular"
+      },
+      {
+        "type": "text",
+        "id": "benefit1_text_end",
+        "label": "Benefit 1 Text End",
+        "default": "en cada levantamiento."
+      },
+      {
+        "type": "header",
+        "content": "Benefit 2"
+      },
+      {
+        "type": "text",
+        "id": "benefit2_icon",
+        "label": "Benefit 2 Icon",
+        "default": "energyboost5.svg"
+      },
+      {
+        "type": "text",
+        "id": "benefit2_text_start",
+        "label": "Benefit 2 Text Start",
+        "default": "Combate la fatiga con energizantes naturales como el Guaraná y el Ginseng."
+      },
+      {
+        "type": "text",
+        "id": "benefit2_text_highlight",
+        "label": "Benefit 2 Highlighted Text",
+        "default": "Siente el impulso para aguantar más series y repeticiones"
+      },
+      {
+        "type": "text",
+        "id": "benefit2_text_end",
+        "label": "Benefit 2 Text End",
+        "default": ", manteniendo la intensidad de principio a fin."
+      },
+      {
+        "type": "header",
+        "content": "Benefit 3"
+      },
+      {
+        "type": "text",
+        "id": "benefit3_icon",
+        "label": "Benefit 3 Icon",
+        "default": "explosion-muscular.svg"
+      },
+      {
+        "type": "text",
+        "id": "benefit3_text_highlight",
+        "label": "Benefit 3 Highlighted Text",
+        "default": "Mejora el flujo sanguíneo y la oxigenación de tus músculos."
+      },
+      {
+        "type": "text",
+        "id": "benefit3_text_end",
+        "label": "Benefit 3 Text End",
+        "default": "Logra una mejor congestión muscular (pump) y un rendimiento superior en tus rutinas más exigentes."
+      },
+      {
+        "type": "header",
+        "content": "CTA Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "cta_icon",
+        "label": "CTA Button Icon",
+        "default": "energyboost8.svg"
+      },
+      {
+        "type": "text",
+        "id": "cta_main_text",
+        "label": "CTA Main Text",
+        "default": "PRUÉBALO"
+      },
+      {
+        "type": "text",
+        "id": "cta_sub_text",
+        "label": "CTA Sub Text",
+        "default": "(PÁGALO AL RECIBIR)"
+      },
+      {
+        "type": "header",
+        "content": "Footer Text"
+      },
+      {
+        "type": "text",
+        "id": "footer_line1",
+        "label": "Footer Line 1",
+        "default": "(*) Paga en contraentrega"
+      },
+      {
+        "type": "text",
+        "id": "stars_background",
+        "label": "Stars Background Image",
+        "default": "few-stars.jpg"
+      },
+      {
+        "type": "text",
+        "id": "cta_url",
+        "label": "CTA Button URL",
+        
+      },
+      {
+        "type": "text",
+        "id": "footer_line2",
+        "label": "Footer Line 2",
+        "default": "(*) Págalo hasta en 12 cuotas"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Energy Boost"
+      }
+    ]
+  }
+{% endschema %}

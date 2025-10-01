@@ -1,0 +1,426 @@
+{% comment %}
+  MARS vs Others comparison section
+{% endcomment %}
+
+<section id="mars-vs-others" class="mars-vs-others relative text-white">
+  
+  <!-- MOBILE VERSION -->
+  <div class="md:hidden">
+    <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-mars-vs-otros.png' | asset_url }}"
+      alt="Background"
+      class="absolute inset-0 h-[49.13rem] -mt-[8.84rem] px-2">
+    
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col px-4 py-8">
+
+      <!-- Title -->
+      <div class="text-center mb-6">
+        <h2 class="text-3xl font-black whitespace-nowrap tracking-tighter scale-y-[1.2]">
+          <span class="text-white">{{ section.settings.main_title }}</span>
+        </h2>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="mb-6">
+        <img
+          src="{{ section.settings.comparison_image | default: 'cuadro.png' | asset_url }}"
+          alt="MARS vs Others Comparison"
+          class="w-full">
+      </div>
+
+      <!-- Benefits List -->
+      <div class="space-y-3 mb-2 px-2">
+        <div class="flex gap-3 items-start">
+          <div class="bg-green-600 rounded-full p-1 flex-shrink-0 mt-1">
+            <svg
+              class="w-4 h-4 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20">
+              <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+            </svg>
+          </div>
+          <p class="text-[12px] tracking-tighter italic font-medium leading-[0.95]">{{ section.settings.benefit1 }}</p>
+        </div>
+
+        <div class="flex gap-3 items-start">
+          <div class="bg-green-600 rounded-full p-1 flex-shrink-0 mt-1">
+            <svg
+              class="w-4 h-4 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20">
+              <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+            </svg>
+          </div>
+          <p class="text-[12px] tracking-tighter italic font-medium leading-[0.95]">{{ section.settings.benefit2 }}</p>
+        </div>
+
+        <div class="flex gap-3 items-start">
+          <div class="bg-green-600 rounded-full p-1 flex-shrink-0 mt-1">
+            <svg
+              class="w-4 h-4 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20">
+              <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+            </svg>
+          </div>
+          <p class="text-[12px] tracking-tighter italic font-medium leading-[0.95]">{{ section.settings.benefit3 }}</p>
+        </div>
+
+        <div class="flex gap-3 items-start">
+          <div class="bg-green-600 rounded-full p-1 flex-shrink-0 mt-1">
+            <svg
+              class="w-4 h-4 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20">
+              <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+            </svg>
+          </div>
+          <p class="text-[12px] tracking-tighter italic font-medium leading-[0.95]">{{ section.settings.benefit4 }}</p>
+        </div>
+      </div>
+
+      <!-- American Product Badge -->
+      <div class="flex justify-center mb-6">
+        <img
+          src="{{ section.settings.badge_image | default: 'americanproduct.svg' | asset_url }}"
+          alt="American Product"
+          class="w-24 h-24">
+        <div class="-ml-4 tracking-tighter flex flex-col text-center justify-center">
+          <p class="text-xs font-bold">{{ section.settings.badge_line1 }}</p>
+          <p class="text-xs font-bold">{{ section.settings.badge_line2 }}</p>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="mt-6">
+        <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center mx-auto
+          bg-[#EEC048]   pulse-subtle-yellow w-[14.74rem] max-w-sm h-16 text-center
+          rounded-2xl gap-x-[18px]">
+          <img
+            src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+            alt="Potencia"
+            class="-mr-4 h-10">
+          <div>
+            <p class="text-black font-black text-lg whitespace-nowrap">{{ section.settings.cta_main_text }}</p>
+            <p class="text-xs text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+          </div>
+          <img
+            src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+            alt="Potencia"
+            class="-ml-4 h-10">
+        </a>
+
+        <p class="text-xs font-thin text-center text-white/80 mt-3">
+          {{ section.settings.footer_line1 }}<br>
+          {{ section.settings.footer_line2 }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer Banner -->
+    <div class="bg-gradient-to-r bg-[#761e17] py-0.5 text-center -mt-3">
+      <h3 class="text-2xl font-black">{{ section.settings.banner_title }}</h3>
+      <p class="text-md font-bold">{{ section.settings.banner_subtitle }}</p>
+      <p class="text-[11px] italic mt-0.5">{{ section.settings.banner_description }}</p>
+    </div>
+  </div>
+
+  <!-- DESKTOP VERSION -->
+  <div class="hidden md:block -mt-10 relative min-h-[1000px]">
+    <!-- Background image -->
+    <img
+      src="{{ section.settings.background_image | default: 'fondo-mars-vs-otros.png' | asset_url }}"
+      alt="Background"
+      class="absolute inset-0 opacity-20 mx-auto w-full h-[900px] object-cover">
+      <!-- Top edge fade -->
+    <div class="absolute inset-0 h-[1000px] bg-gradient-to-b from-black from-5% to-transparent to-25% z-10"></div>
+  
+    {% comment %} <!-- Dark overlay gradient -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/10 via-black/10 to-transparent"></div>
+    </div> {% endcomment %}
+    
+      <!-- Content Container -->
+    <div class="relative z-10">
+      <div class="max-w-7xl mx-auto px-8 py-20">
+        
+        <!-- Title -->
+        <div class="text-center mb-8">
+          <h2 class="text-7xl font-condensed tracking-normal">
+            <span class="text-white">{{ section.settings.main_title }}</span>
+          </h2>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="flex gap-12 items-center">
+          
+          <!-- Left Column - Comparison Table -->
+          <div class="">
+            <img
+              src="{{ section.settings.comparison_image | default: 'cuadro.png' | asset_url }}"
+              alt="MARS vs Others Comparison"
+              class="w-[55rem] max-w-2xl">
+          </div>
+
+          <!-- Right Column - Benefits, Badge, CTA -->
+          <div class="flex-1 flex flex-col justify-center items-center">
+            
+            <!-- American Product Badge -->
+            <div class="flex justify-start -mb-8">
+              <img
+                src="{{ section.settings.badge_image | default: 'americanproduct.svg' | asset_url }}"
+                alt="American Product"
+                class="w-56 h-56">
+              <div class="-ml-8 flex flex-col text-center justify-center
+              text-[1.2rem] font-bold tracking-tighter scale-y-[1.1]">
+                <p class="">{{ section.settings.badge_line1 }}</p>
+                <p class="">{{ section.settings.badge_line2 }}</p>
+              </div>
+            </div>
+
+            <!-- Benefits List -->
+            <div class="space-y-3 mb-10
+            text-base font-medium italic leading-relaxed">
+              <div class="flex gap-4 items-start">
+                <div class="bg-green-600 rounded-full p-2 flex-shrink-0">
+                  <svg
+                    class="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20">
+                    <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+                  </svg>
+                </div>
+                <p class="">{{ section.settings.benefit1 }}</p>
+              </div>
+
+              <div class="flex gap-4 items-start">
+                <div class="bg-green-600 rounded-full p-2 flex-shrink-0">
+                  <svg
+                    class="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20">
+                    <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+                  </svg>
+                </div>
+                <p class="">{{ section.settings.benefit2 }}</p>
+              </div>
+
+              <div class="flex gap-4 items-start">
+                <div class="bg-green-600 rounded-full p-2 flex-shrink-0">
+                  <svg
+                    class="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20">
+                    <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+                  </svg>
+                </div>
+                <p class="">{{ section.settings.benefit3 }}</p>
+              </div>
+
+              <div class="flex gap-4 items-start">
+                <div class="bg-green-600 rounded-full p-2 flex-shrink-0">
+                  <svg
+                    class="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20">
+                    <path d="M5 10l3 3L15 6l2 2L8 17l-5-5z" />
+                  </svg>
+                </div>
+                <p class="">{{ section.settings.benefit4 }}</p>
+              </div>
+            </div>
+
+            <!-- CTA Button -->
+       
+            <div class="flex flex-col justify-center items-center">
+              <a href="{{ section.settings.cta_url | default: '#comprar' }}" class="flex justify-center items-center
+                bg-[#EEC048]  pulse-subtle-yellow w-[22.11rem] h-20 text-center
+                rounded-2xl gap-x-6 hover:bg-[#E6C200] transition-colors">
+                <img
+                  src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+                  alt="Potencia"
+                  class="h-12">
+                <div>
+                  <p class="text-black font-black text-xl whitespace-nowrap">{{ section.settings.cta_main_text }}</p>
+                  <p class="text-sm text-black font-bold whitespace-nowrap">{{ section.settings.cta_sub_text }}</p>
+                </div>
+                <img
+                  src="{{ section.settings.cta_icon | default: 'cart.svg' | asset_url }}"
+                  alt="Potencia"
+                  class="h-12">
+              </a>
+
+              <p class="text-sm font-extralight text-white/80 mt-2">
+              {{ section.settings.footer_line1 }}<br>
+              {{ section.settings.footer_line2 }}
+            </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Banner -->
+      <div class="bg-gradient-to-r bg-[#761e17] -mt-12 py-6 text-center">
+        <h3 class="text-4xl font-black">{{ section.settings.banner_title }}</h3>
+        <p class="text-xl font-bold">{{ section.settings.banner_subtitle }}</p>
+        <p class="text-base italic mt-2">{{ section.settings.banner_description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "MARS vs Others",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Images"
+      },
+      {
+        "type": "text",
+        "id": "background_image",
+        "label": "Background Image",
+        "default": "fondo-mars-vs-otros.png"
+      },
+      {
+        "type": "text",
+        "id": "comparison_image",
+        "label": "Comparison Table Image",
+        "default": "cuadro.png"
+      },
+      {
+        "type": "header",
+        "content": "Title"
+      },
+      {
+        "type": "text",
+        "id": "main_title",
+        "label": "Main Title",
+        "default": "MARS vs OTROS"
+      },
+      {
+        "type": "header",
+        "content": "Benefits"
+      },
+      {
+        "type": "text",
+        "id": "benefit1",
+        "label": "Benefit 1",
+        "default": "La más avanzada solución para potenciar tu masculinidad y energía desde adentro."
+      },
+      {
+        "type": "text",
+        "id": "benefit2",
+        "label": "Benefit 2",
+        "default": "Formulado con una cuidadosa selección de extractos herbales y nutrientes naturales."
+      },
+      {
+        "type": "text",
+        "id": "benefit3",
+        "label": "Benefit 3",
+        "default": "Potencia tu confianza y seguridad, mejorando tu bienestar masculino en general."
+      },
+      {
+        "type": "text",
+        "id": "benefit4",
+        "label": "Benefit 4",
+        "default": "Contribuye al equilibrio hormonal y optimiza las funciones naturales de tu cuerpo."
+      },
+      {
+        "type": "header",
+        "content": "American Product Badge"
+      },
+      {
+        "type": "text",
+        "id": "badge_image",
+        "label": "Badge Image",
+        "default": "americanproduct.svg"
+      },
+      {
+        "type": "text",
+        "id": "badge_line1",
+        "label": "Badge Line 1",
+        "default": "PRODUCTO"
+      },
+      {
+        "type": "text",
+        "id": "badge_line2",
+        "label": "Badge Line 2",
+        "default": "AMERICANO 100%"
+      },
+      {
+        "type": "header",
+        "content": "CTA Button"
+      },
+      {
+        "type": "text",
+        "id": "cta_icon",
+        "label": "CTA Icon",
+        "default": "cart.svg"
+      },
+      {
+        "type": "text",
+        "id": "cta_main_text",
+        "label": "CTA Main Text",
+        "default": "EMPIEZA HOY"
+      },
+      {
+        "type": "text",
+        "id": "cta_sub_text",
+        "label": "CTA Sub Text",
+        "default": "(PAGALO AL RECIBIR)"
+      },
+      {
+        "type": "header",
+        "content": "Footer Text"
+      },
+      {
+        "type": "text",
+        "id": "footer_line1",
+        "label": "Footer Line 1",
+        "default": "(*) Paga en contraentrega"
+      },
+      {
+        "type": "text",
+        "id": "footer_line2",
+        "label": "Footer Line 2",
+        "default": "(*) Págalo hasta en 12 cuotas"
+      },
+      {
+        "type": "header",
+        "content": "Footer Banner"
+      },
+      {
+        "type": "text",
+        "id": "banner_title",
+        "label": "Banner Title",
+        "default": "MARS"
+      },
+      {
+        "type": "text",
+        "id": "banner_subtitle",
+        "label": "Banner Subtitle",
+        "default": "NO TIENE COMPETENCIA"
+      },
+      {
+  "type": "text",
+  "id": "cta_url",
+  "label": "CTA Button URL",
+  
+},{
+        "type": "text",
+        "id": "banner_description",
+        "label": "Banner Description",
+        "default": "Acción rápida, ingredientes naturales y resultados desde el primer uso"
+      }
+    ],
+    "presets": [
+      {
+        "name": "MARS vs Others"
+      }
+    ]
+  }
+{% endschema %}
